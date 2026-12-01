@@ -9,22 +9,26 @@ const menuToggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
 const photoDialog = document.querySelector('.property-lightbox');
 const photoControls = [...document.querySelectorAll('.property-gallery [data-photo-index]')];
+let activePhotoControls = photoControls;
+let activePropertyGallery = document.querySelector('.property-gallery');
 const lightboxImage = document.querySelector('.lightbox-image');
 const lightboxDescription = document.querySelector('.lightbox-description');
 const lightboxCount = document.querySelector('.lightbox-count');
 let activePhotoIndex = 0;
 function showPropertyPhoto(index) {
-  activePhotoIndex = (index + photoControls.length) % photoControls.length;
-  const control = photoControls[activePhotoIndex];
+  activePhotoIndex = (index + activePhotoControls.length) % activePhotoControls.length;
+  const control = activePhotoControls[activePhotoIndex];
   const photo = control.querySelector('img');
   lightboxImage.src = photo.src;
   lightboxImage.alt = control.dataset[`caption${currentLanguage[0].toUpperCase()}${currentLanguage.slice(1)}`];
   lightboxDescription.textContent = lightboxImage.alt;
   lightboxCount.textContent = currentLanguage === 'es'
-    ? `Foto ${activePhotoIndex + 1} de ${photoControls.length}`
-    : `Photo ${activePhotoIndex + 1} of ${photoControls.length}`;
+    ? `Foto ${activePhotoIndex + 1} de ${activePhotoControls.length}`
+    : `Photo ${activePhotoIndex + 1} of ${activePhotoControls.length}`;
 }
 photoControls.forEach((control) => control.addEventListener('click', () => {
+  activePropertyGallery = control.closest('.property-gallery');
+  activePhotoControls = [...activePropertyGallery.querySelectorAll('[data-photo-index]')];
   showPropertyPhoto(Number(control.dataset.photoIndex));
   photoDialog.showModal();
 }));
@@ -97,16 +101,15 @@ function setLanguage(language) {
   photoControls.forEach((control) => {
     control.setAttribute('aria-label', control.dataset[`label${language[0].toUpperCase()}${language.slice(1)}`]);
   });
-  photoDialog.setAttribute('aria-label', photoDialog.dataset[`label${language[0].toUpperCase()}${language.slice(1)}`]);
+  photoDialog.setAttribute('aria-label', activePropertyGallery?.dataset[`label${language[0].toUpperCase()}${language.slice(1)}`] || photoDialog.dataset[`label${language[0].toUpperCase()}${language.slice(1)}`]);
   photoDialog.querySelectorAll('[data-label-es][data-label-en]').forEach((control) => {
     control.setAttribute('aria-label', control.dataset[`label${language[0].toUpperCase()}${language.slice(1)}`]);
   });
   if (photoDialog.open) showPropertyPhoto(activePhotoIndex);
-  const propertyWhatsAppLink = document.querySelector('[data-whatsapp-property]');
-  if (propertyWhatsAppLink) {
+  document.querySelectorAll('[data-whatsapp-property]').forEach((propertyWhatsAppLink) => {
     const message = propertyWhatsAppLink.dataset[`message${language[0].toUpperCase()}${language.slice(1)}`];
     propertyWhatsAppLink.href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
-  }
+  });
 }
 languageButton.addEventListener('click', () => setLanguage(currentLanguage === 'es' ? 'en' : 'es'));
 
