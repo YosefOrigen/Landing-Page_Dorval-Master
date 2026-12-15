@@ -16,3 +16,21 @@ document.querySelectorAll('.featured-property').forEach((card) => {
   }
   gallery.appendChild(chip); // fuera del botón para no alterar su nombre accesible
 });
+
+// Sección "Visión 360": dibuja el anillo, muestra las etapas y cuenta de 0 a 360 al entrar en pantalla.
+const v360 = document.querySelector('.v360');
+if (v360) {
+  const counter = v360.querySelector('[data-count]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start = () => {
+    v360.classList.add('is-on');
+    if (!counter || reduce) return;
+    const target = Number(counter.dataset.count); const t0 = performance.now(); const dur = 1600;
+    const tick = (t) => { const k = Math.min(1, (t - t0) / dur); counter.textContent = Math.round(target * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+    counter.textContent = '0'; requestAnimationFrame(tick);
+  };
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { start(); io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(v360);
+  } else { start(); }
+}

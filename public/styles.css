@@ -381,3 +381,54 @@ body:has(dialog[open]) .wa-float,body:has(.lightbox[open]) .wa-float{display:non
 /* Ajustes fase 3: encuadre del asesor en móvil y foto principal que llena la ficha en escritorio */
 @media(max-width:650px){.hero-photo{background-position:center 92%}.hero-caption{display:none}}
 @media(min-width:901px){.property-gallery{height:100%}.property-main-photo{flex:1 1 auto;height:auto;min-height:315px}.property-main-photo img{position:absolute;inset:0}}
+
+/* Ajustes (15-12-2026): WhatsApp con su verde e icono oficiales.
+   Texto oscuro sobre #25D366 para mantener contraste AA (blanco sobre este verde da 1,98:1). */
+:root{--whatsapp:#25d366;--whatsapp-hover:#1ebe5b;--whatsapp-ink:#0b2a1c}
+.button-whatsapp,.wa-float{background:var(--whatsapp);color:var(--whatsapp-ink)}
+.button-whatsapp:hover,.wa-float:hover{background:var(--whatsapp-hover)}
+.button-whatsapp .wa-icon,.wa-float .wa-icon{width:20px;height:20px;flex:none;fill:currentColor;stroke:none}
+.wa-float .wa-icon{width:26px;height:26px}
+.button-whatsapp{display:inline-flex;align-items:center;gap:9px}
+
+/* Ajustes (15-12-2026): sección "Visión 360" animada */
+.about-visual.v360{background:radial-gradient(circle at 50% 50%,#0d4a96 0%,#062858 58%,#041d40 100%);min-height:540px}
+.about-visual.v360:before{content:none}
+.v360-stage{position:relative;width:min(84%,460px);aspect-ratio:1}
+.v360-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.v360-track{fill:none;stroke:#ffffff1f;stroke-width:2}
+.v360-arc{fill:none;stroke:url(#v360-grad);stroke-width:4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);transform-origin:200px 200px;transition:stroke-dashoffset 1.8s var(--ease)}
+.v360-inner{position:absolute;inset:20.5%;border:1.5px dashed #ffffff2e;border-radius:50%}
+.v360-orbit{position:absolute;inset:10%;border-radius:50%;opacity:0;transition:opacity .6s}
+.v360.is-on .v360-orbit{opacity:1;animation:v360-spin 14s linear infinite}
+@keyframes v360-spin{to{transform:rotate(360deg)}}
+.v360-comet{position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#bfe1ff;box-shadow:0 0 0 4px #4ea3ff40,0 0 18px 4px #4ea3ffa6}
+.v360 .visual-center{position:absolute;left:50%;top:50%;width:44%;height:44%;transform:translate(-50%,-50%) scale(.92);opacity:0;border:0;background:#fff;box-shadow:0 0 0 10px #ffffff14,0 30px 80px #0009;transition:transform .9s var(--ease),opacity .9s var(--ease);align-content:center;gap:2px}
+.v360 .visual-center>span{margin:0;color:#45627f;font-size:11px;letter-spacing:2px}
+.v360 .visual-center strong{margin:0;font:800 clamp(52px,6vw,74px)/1 Poppins,sans-serif;letter-spacing:-4px;color:var(--navy)}
+.v360 .visual-center strong b{font-weight:800}
+.v360 .visual-center strong i{font-style:normal;color:var(--blue);font-size:.55em;vertical-align:top;letter-spacing:0}
+.v360 .visual-center small{margin:0;color:var(--blue);font-size:13px;font-weight:600}
+.v360 .visual-tag{top:auto;right:auto;bottom:auto;left:auto;transform:translate(-50%,-50%) scale(.8);opacity:0;padding:9px 16px 9px 9px;border:0;background:#fff;box-shadow:0 14px 34px #00000040;transition:transform .6s var(--ease),opacity .6s var(--ease)}
+.v360 .visual-tag strong{font-size:14px}
+.v360 .visual-tag>span{position:relative;background:var(--blue);color:#fff;font-size:12px}
+.v360 .visual-tag>span:after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid #4ea3ff;opacity:0}
+.v360 .visual-tag-one{left:50%;top:10%}
+.v360 .visual-tag-two{left:84.6%;top:70%}
+.v360 .visual-tag-three{left:15.4%;top:70%}
+.v360.is-on .v360-arc{stroke-dashoffset:0}
+.v360.is-on .visual-center{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.v360.is-on .visual-tag{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.v360.is-on .visual-tag-one{transition-delay:.5s}
+.v360.is-on .visual-tag-two{transition-delay:.9s}
+.v360.is-on .visual-tag-three{transition-delay:1.3s}
+.v360.is-on .visual-tag>span:after{animation:v360-pulse 2.8s ease-out 2s infinite}
+@keyframes v360-pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+@media(max-width:900px){.about-visual.v360{min-height:430px}.v360-stage{width:min(86%,380px)}.v360 .visual-tag strong{font-size:13px}.v360 .visual-tag-two{left:78%}.v360 .visual-tag-three{left:22%}}
+@media(prefers-reduced-motion:reduce){.v360.is-on .v360-orbit{animation:none}.v360-comet{display:none}.v360 .v360-arc,.v360 .visual-center,.v360 .visual-tag{transition:none}.v360.is-on .visual-tag>span:after{animation:none}}
+@media(max-width:650px){.v360 .visual-center{width:40%;height:40%}.v360 .visual-tag-one{top:8%}.v360 .visual-tag-two,.v360 .visual-tag-three{top:84%}.v360 .visual-tag-two{left:74%}.v360 .visual-tag-three{left:26%}}
+/* Titular corto: segunda línea en azul */
+.hero h1 span{display:block;color:var(--blue)}
+@media(min-width:901px){.hero h1{font-size:clamp(44px,5.2vw,70px);max-width:720px}}
+@media(min-width:901px){.hero h1{font-size:clamp(42px,4.6vw,64px);max-width:none;white-space:nowrap}}
+@media(max-width:900px){.v360 .visual-center{width:48%;height:48%}.v360 .visual-center>span{font-size:9px;letter-spacing:1.2px}.v360 .visual-center strong{font-size:44px;letter-spacing:-2px}.v360 .visual-center small{font-size:11px}.v360 .visual-tag{padding:7px 12px 7px 7px;gap:7px}.v360 .visual-tag strong{font-size:12px}.v360 .visual-tag>span{width:24px;height:24px;font-size:10px}.v360 .visual-tag-two{left:76%;top:88%}.v360 .visual-tag-three{left:24%;top:88%}}
