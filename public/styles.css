@@ -337,3 +337,47 @@ section[id],article[id]{scroll-margin-top:96px}
 .form-controls button{font-size:13px}
 .language{min-height:32px;min-width:44px}
 .property-thumb{min-width:24px;min-height:24px}
+
+/* ===== Fase 3 (15-12-2026): evolución de marca ===== */
+:root{--whatsapp:#0a7f48;--ease:cubic-bezier(.2,.7,.2,1)}
+
+/* 1. Hero en móvil: texto arriba, foto del asesor visible debajo */
+@media(max-width:650px){
+  .hero{flex-direction:column;align-items:stretch;min-height:0;background:#f3f8ff}
+  .hero-copy{padding:40px 7vw 26px}
+  .hero h1{font-size:clamp(31px,9vw,38px);letter-spacing:-.8px;margin-bottom:14px}
+  .hero-intro{margin-bottom:22px}
+  .hero-actions{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+  .hero-actions .button{justify-content:center}
+  .hero-photo{position:relative;inset:auto;order:2;height:min(108vw,440px);z-index:0;background-position:center 64%}
+  .hero-shade{top:auto;bottom:0;height:min(108vw,440px);z-index:1;background:linear-gradient(180deg,#f3f8ff 0%,#f3f8ff00 22%)}
+  .hero-caption{z-index:2;bottom:16px}
+}
+
+/* 2. Botón flotante de WhatsApp */
+.wa-float{position:fixed;right:clamp(14px,3vw,28px);bottom:clamp(14px,3vw,28px);z-index:40;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 16px;border-radius:999px;background:var(--whatsapp);color:#fff;font:600 14px/1 Poppins,Arial,sans-serif;box-shadow:0 10px 28px #04172b40;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.wa-float svg{width:26px;height:26px;flex:none;fill:currentColor}
+.wa-float:hover{transform:translateY(-2px);box-shadow:0 14px 34px #04172b55}
+.wa-float:focus-visible{outline:3px solid #71b6ff;outline-offset:3px}
+@media(max-width:650px){.wa-float{padding:0;width:56px;justify-content:center}.wa-float-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+body:has(dialog[open]) .wa-float,body:has(.lightbox[open]) .wa-float{display:none}
+
+/* 3. Precio y ubicación sobre la foto principal */
+.property-gallery{position:relative}
+.photo-chip{position:absolute;left:14px;top:14px;z-index:2;display:inline-flex;flex-direction:column;gap:2px;padding:9px 13px;border-radius:10px;background:#062858e6;color:#fff;font:700 15px/1.2 Poppins,Arial,sans-serif;pointer-events:none}
+.photo-chip small{font-weight:500;font-size:12px;color:#d9ecff}
+
+/* 4. Ritmo de secciones */
+.services-heading{text-align:center;max-width:760px;margin-left:auto;margin-right:auto}
+.services-heading p{margin-left:auto;margin-right:auto}
+
+/* 5. Legibilidad */
+.purpose-card>p:last-child{font-size:15px;line-height:1.7}
+.values-heading>p{font-size:15px}
+.value-card p{font-size:14px;line-height:1.6}
+.service-list li span{font-size:13px}
+
+@media(prefers-reduced-motion:reduce){.wa-float{transition:none}.wa-float:hover{transform:none}}
+/* Ajustes fase 3: encuadre del asesor en móvil y foto principal que llena la ficha en escritorio */
+@media(max-width:650px){.hero-photo{background-position:center 92%}.hero-caption{display:none}}
+@media(min-width:901px){.property-gallery{height:100%}.property-main-photo{flex:1 1 auto;height:auto;min-height:315px}.property-main-photo img{position:absolute;inset:0}}
