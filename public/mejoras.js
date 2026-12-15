@@ -34,3 +34,48 @@ if (v360) {
     io.observe(v360);
   } else { start(); }
 }
+
+// Animaciones al hacer scroll (solo transform/opacity; desactivadas con "reducir movimiento").
+(() => {
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const root = document.documentElement;
+  root.classList.add('sa-ready');
+
+  // Barra de progreso de lectura.
+  const bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  let ticking = false;
+  const sync = () => {
+    const max = root.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
+  sync();
+
+  // Fichas de propiedades: foto que se acerca, datos que entran en cascada.
+  const cards = [...document.querySelectorAll('.featured-property')];
+  cards.forEach((card) => {
+    card.classList.add('sa-pre');
+    card.querySelectorAll('.property-info > *').forEach((el, i) => el.style.setProperty('--i', Math.min(i, 8)));
+    card.querySelectorAll('.property-stats > *').forEach((el, i) => el.style.setProperty('--j', i));
+  });
+
+  // Bloques sin animación propia (sobre todo en la página de propiedades).
+  const blocks = [...document.querySelectorAll('.section-heading, .property-filters, .catalog-category-heading, .contact-band, .footer-main, .footer-bottom')]
+    .filter((el) => !el.closest('[data-reveal]'));
+  blocks.forEach((el) => el.classList.add('sa-up'));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      el.classList.add('sa-in');
+      el.classList.remove('sa-pre');
+      io.unobserve(el);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  [...cards, ...blocks].forEach((el) => io.observe(el));
+})();
