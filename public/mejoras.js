@@ -121,3 +121,12 @@ document.addEventListener('click', (e) => {
   const url = new URL(link.href);
   location.href = url.pathname + location.hash; // misma web en la que se está (local o publicada)
 }, true);
+
+// Asistente virtual (chat con menús, voz e IA). Se carga en todas las páginas que usan este archivo.
+(() => {
+  if (document.querySelector('script[src="/asistente.js"]')) return;
+  const s = document.createElement('script');
+  s.src = '/asistente.js';
+  s.defer = true;
+  document.body.appendChild(s);
+})();

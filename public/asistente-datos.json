@@ -1,0 +1,128 @@
+{
+  "_nota": "Datos del asistente virtual. Los usan el chat de la web (public/asistente.js) y la IA (src/index.js). Si cambia una propiedad o un precio, actualízalo aquí también.",
+  "empresa": {
+    "nombre": "Dorval Master Services Group SRL",
+    "whatsapp": "18092650215",
+    "telefono": "1809-265-0215",
+    "correo": "Ventasdorvalmaster@gmail.com",
+    "es": "Empresa de República Dominicana que une bienes raíces y consultoría empresarial. Bienes raíces: desarrollo inmobiliario (concepción, planificación y construcción), venta y comercialización, y administración de propiedades y proyectos. Consultoría: gestión empresarial, asesoría contable, fiscal y financiera, y gestión humana (reclutamiento, capacitación y equipos). Acompaña el activo de principio a fin: desarrollo, gestión de activos y consultoría (Visión 360°).",
+    "en": "Dominican Republic company combining real estate and business consulting. Real estate: property development (design, planning and construction), sales and marketing, and property and project management. Consulting: business management, accounting, tax and financial advisory, and human resources (recruiting, training and teams). It supports an asset from start to finish: development, asset management and consulting (360° Vision)."
+  },
+  "propiedades": [
+    {
+      "id": "casa-de-la-palma",
+      "tipo": "casa",
+      "zona": "punta-cana",
+      "precio": 330000,
+      "alquiler": false,
+      "es": {
+        "nombre": "Casa de la Palma",
+        "ubicacion": "Residencial Las Palmas, Punta Cana",
+        "precio": "US$330,000 (negociable)",
+        "resumen": "Casa moderna y amplia, pensada para disfrutar en familia. 180 m² de construcción en un solar de 329 m². 3 habitaciones más estar y parqueo para 3 vehículos.",
+        "detalles": "Segundo piso: habitación principal con walk-in closet y baño privado, y dos habitaciones con clóset y baño compartido. Primer piso: estar con baño (ideal como habitación de huéspedes), sala, comedor, cocina y habitación de servicio con baño. Asesor: Miguel Martínez.",
+        "mensaje": "Hola Miguel, me interesa Casa de la Palma en Residencial Las Palmas. Quisiera agendar una visita."
+      },
+      "en": {
+        "nombre": "Casa de la Palma",
+        "ubicacion": "Residencial Las Palmas, Punta Cana",
+        "precio": "US$330,000 (negotiable)",
+        "resumen": "A modern, spacious home designed for family living. 180 m² of construction on a 329 m² lot. 3 bedrooms plus a family room, and parking for 3 vehicles.",
+        "detalles": "Upper floor: primary bedroom with walk-in closet and private bathroom, and two bedrooms with closets and a shared bathroom. Ground floor: family room with bathroom (suitable as a guest room), living room, dining room, kitchen and service room with bathroom. Advisor: Miguel Martínez.",
+        "mensaje": "Hello Miguel, I'm interested in Casa de la Palma at Residencial Las Palmas. I'd like to schedule a viewing."
+      }
+    },
+    {
+      "id": "villa-amueblada",
+      "tipo": "villa",
+      "zona": "otra",
+      "precio": 2700000,
+      "alquiler": false,
+      "es": {
+        "nombre": "Villa amueblada con piscina",
+        "ubicacion": "República Dominicana (consulta la ubicación exacta por WhatsApp)",
+        "precio": "US$2,700,000 (se reciben ofertas razonables)",
+        "resumen": "Villa de dos niveles, totalmente amueblada, con piscina, jacuzzi y tobogán. 950 m² de construcción, solar de 1,221 m² y 1,400 m² de áreas verdes. 6 habitaciones con baño privado más habitación de servicio.",
+        "detalles": "Baño de visitas y dos baños en el área de la piscina. Dos salas (una con doble altura) y dos cocinas, una fría y una caliente. Gazebo. Marquesina para 3 vehículos y espacio frontal para unos 9 más. Tasación del Banco de Reservas hace dos años: US$3,120,000.",
+        "mensaje": "Hola, me interesa la villa amueblada en venta por US$2,700,000. Quisiera recibir más información y coordinar una visita."
+      },
+      "en": {
+        "nombre": "Furnished villa with pool",
+        "ubicacion": "Dominican Republic (ask for the exact location on WhatsApp)",
+        "precio": "US$2,700,000 (reasonable offers welcome)",
+        "resumen": "Fully furnished, two-level villa with a pool, jacuzzi and waterslide. 950 m² of construction, a 1,221 m² lot and 1,400 m² of green areas. 6 bedrooms with private bathrooms plus a service bedroom.",
+        "detalles": "Guest bathroom and two bathrooms in the pool area. Two living rooms (one double-height) and two kitchens, one cold and one hot. Gazebo. Covered parking for 3 vehicles and front parking for about 9 more. Appraised by Banco de Reservas two years ago at US$3,120,000.",
+        "mensaje": "Hello, I'm interested in the furnished villa for sale at US$2,700,000. I'd like more information and to arrange a viewing."
+      }
+    },
+    {
+      "id": "solar-casa-de-campo",
+      "tipo": "terreno",
+      "zona": "casa-de-campo",
+      "precio": 2800000,
+      "alquiler": false,
+      "es": {
+        "nombre": "Solar en Casa de Campo",
+        "ubicacion": "Casa de Campo, La Romana",
+        "precio": "US$2,800,000",
+        "resumen": "Solar de 2,835 m² en Casa de Campo, una oportunidad para desarrollar o invertir.",
+        "detalles": "Escríbenos por WhatsApp para recibir planos, ubicación exacta y condiciones.",
+        "mensaje": "Hola, me interesa el solar en venta en Casa de Campo de 2,835 m². Quisiera recibir más información."
+      },
+      "en": {
+        "nombre": "Lot in Casa de Campo",
+        "ubicacion": "Casa de Campo, La Romana",
+        "precio": "US$2,800,000",
+        "resumen": "A 2,835 m² lot in Casa de Campo, an opportunity to develop or invest.",
+        "detalles": "Message us on WhatsApp for plans, the exact location and terms.",
+        "mensaje": "Hello, I'm interested in the 2,835 m² lot for sale in Casa de Campo. I'd like more information."
+      }
+    },
+    {
+      "id": "villa-casa-de-campo",
+      "tipo": "villa",
+      "zona": "casa-de-campo",
+      "precio": 5000000,
+      "alquiler": true,
+      "es": {
+        "nombre": "Villa con vista al campo de golf",
+        "ubicacion": "Casa de Campo Resort & Villas, La Romana",
+        "precio": "US$5,000,000 (venta). También disponible para renta a corto plazo.",
+        "resumen": "Villa en una comunidad privada y exclusiva, con vista al campo de golf. 5 habitaciones, 6 baños, 930 m² de construcción en 1,200 m² de terreno.",
+        "detalles": "Dos salas, cocina y comedor. Piscina con jacuzzi y gazebo. Área de lavado y de servicio. Disponible para renta a corto plazo: consulta tarifas y disponibilidad por WhatsApp.",
+        "mensaje": "Hola, me interesa la villa con vista al campo de golf en Casa de Campo. Quisiera más información y disponibilidad."
+      },
+      "en": {
+        "nombre": "Villa overlooking the golf course",
+        "ubicacion": "Casa de Campo Resort & Villas, La Romana",
+        "precio": "US$5,000,000 (sale). Also available for short-term rental.",
+        "resumen": "Villa in a private, exclusive community overlooking the golf course. 5 bedrooms, 6 bathrooms, 930 m² of construction on a 1,200 m² lot.",
+        "detalles": "Two living rooms, kitchen and dining room. Pool with jacuzzi and gazebo. Laundry and service areas. Available for short-term rental: ask about rates and availability on WhatsApp.",
+        "mensaje": "Hello, I'm interested in the villa overlooking the golf course in Casa de Campo. I'd like more information and availability."
+      }
+    },
+    {
+      "id": "villa-exclusiva-casa-de-campo",
+      "tipo": "villa",
+      "zona": "casa-de-campo",
+      "precio": 35000000,
+      "alquiler": false,
+      "es": {
+        "nombre": "Exclusiva Villa de Lujo en Casa de Campo",
+        "ubicacion": "Casa de Campo Resort & Villas, La Romana",
+        "precio": "US$35,000,000",
+        "resumen": "Residencia de lujo contemporáneo con vistas al Río Chavón. 6 habitaciones, 8.5 baños, 4,102 m² de construcción en 9,727 m² de terreno.",
+        "detalles": "Arquitectura contemporánea de alto nivel, piscina privada, amplias terrazas y jardines, áreas sociales interiores y exteriores, y acabados de lujo. Visitas privadas con cita.",
+        "mensaje": "Hola, me interesa la Exclusiva Villa de Lujo en Casa de Campo. Quisiera coordinar una visita privada."
+      },
+      "en": {
+        "nombre": "Exclusive Luxury Villa in Casa de Campo",
+        "ubicacion": "Casa de Campo Resort & Villas, La Romana",
+        "precio": "US$35,000,000",
+        "resumen": "Contemporary luxury residence with views of the Río Chavón. 6 bedrooms, 8.5 bathrooms, 4,102 m² of construction on a 9,727 m² lot.",
+        "detalles": "High-end contemporary architecture, private pool, expansive terraces and gardens, indoor and outdoor social areas, and luxury finishes. Private viewings by appointment.",
+        "mensaje": "Hello, I'm interested in the Exclusive Luxury Villa in Casa de Campo. I'd like to arrange a private viewing."
+      }
+    }
+  ]
+}

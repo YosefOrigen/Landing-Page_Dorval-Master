@@ -26,3 +26,12 @@ El formulario requiere nombre, WhatsApp y consentimiento. El correo electrónico
 ## Personalización
 
 Los archivos públicos están en `public/` y el Worker en `src/index.js`. El logo proporcionado está incluido. Antes de publicar, sustituye las imágenes de muestra por recursos autorizados y actualiza servicios, proyectos, políticas y redes sociales con datos confirmados.
+
+## Asistente Dorval Master (chat)
+
+Botón flotante abajo a la derecha (reemplaza al de WhatsApp) con menús, voz y selector ES/EN.
+
+- `public/asistente.js` y `public/asistente.css`: el chat. Se carga desde `public/mejoras.js` en todas las páginas.
+- `public/asistente-datos.json`: propiedades, precios y datos de la empresa. **Si cambia una propiedad, actualízala aquí también.**
+- `src/index.js` (`/api/asistente`): preguntas libres con Workers AI (binding `AI` en `wrangler.jsonc`, plan gratis de 10,000 neurons al día). Si la cuota se agota o la IA falla, el chat sigue con el menú y WhatsApp.
+- Voz: usa la del navegador (gratis). El micrófono funciona en Chrome, Edge y Safari; en Firefox solo se escribe.

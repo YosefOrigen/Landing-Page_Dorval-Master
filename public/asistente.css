@@ -1,0 +1,62 @@
+/* Asistente virtual Dorval: botón flotante sobre el de WhatsApp y panel de chat. */
+.dva{--dva-blue:#066ad0;--dva-navy:#062858;--dva-bg:#fff;--dva-soft:#eef5fd;--dva-ink:#102c52;--dva-muted:#58708c;--dva-line:#d8e5f3;--dva-gap:clamp(14px,3vw,28px);font-family:Poppins,Arial,sans-serif}
+[data-theme=dark] .dva{--dva-bg:#0f2547;--dva-soft:#16325c;--dva-ink:#eaf2fc;--dva-muted:#a9bdd6;--dva-line:#24426e}
+.dva-launcher{position:fixed;right:var(--dva-gap);bottom:var(--dva-gap);z-index:41;width:60px;height:60px;border:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#066ad0,#062858);color:#fff;cursor:pointer;box-shadow:0 10px 28px #04172b40;transition:transform .2s,box-shadow .2s}
+.dva-launcher:hover{transform:translateY(-2px);box-shadow:0 14px 34px #04172b55}
+.dva-launcher:focus-visible,.dva button:focus-visible,.dva a:focus-visible,.dva-input:focus-visible{outline:3px solid #71b6ff;outline-offset:2px}
+.dva-launcher svg{width:26px;height:26px}
+.dva-logo{width:32px;height:32px;object-fit:contain;display:block}
+.dva-online{position:absolute;top:1px;right:1px;width:15px;height:15px;border-radius:50%;background:#25d366;border:2.5px solid #fff;box-shadow:0 0 0 0 #25d36699;animation:dva-live 2.4s infinite}
+[data-theme=dark] .dva-online{border-color:#0f2547}
+.dva[data-open=true] .dva-online{display:none}
+html.dva-activo .wa-float-wrap,html.dva-activo .wa-float{display:none!important}
+.dva[data-open=true] .dva-launcher svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.dva-hint{position:fixed;right:calc(var(--dva-gap) + 72px);bottom:calc(var(--dva-gap) + 8px);z-index:41;max-width:220px;display:flex;align-items:flex-start;gap:6px;padding:11px 12px 11px 14px;border-radius:14px 14px 4px 14px;background:var(--dva-bg);color:var(--dva-ink);font-size:13px;line-height:1.35;font-weight:500;box-shadow:0 10px 30px #04172b33;cursor:pointer;animation:dva-in .3s ease}
+.dva-hint[hidden]{display:none}
+.dva-hint-x{border:0;background:none;color:var(--dva-muted);font-size:17px;line-height:1;padding:0 0 0 4px;cursor:pointer}
+.dva-panel{position:fixed;right:var(--dva-gap);bottom:calc(var(--dva-gap) + 72px);z-index:42;width:min(380px,calc(100vw - 2*var(--dva-gap)));height:min(580px,calc(100vh - var(--dva-gap) - 96px));display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--dva-bg);color:var(--dva-ink);box-shadow:0 24px 60px #04172b4d;border:1px solid var(--dva-line);animation:dva-in .22s ease}
+.dva-panel[hidden]{display:none}
+.dva-head{display:flex;align-items:center;gap:8px;padding:12px 10px 12px 14px;background:linear-gradient(105deg,#062858,#075aae);color:#fff}
+.dva-avatar{position:relative;width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:#fff}.dva-avatar img{width:26px;height:26px;object-fit:contain}
+.dva-title{flex:1;min-width:0;line-height:1.2}
+.dva-title strong{display:block;font-size:14px}
+.dva-title small{font-size:11px;color:#cfe3fa}
+.dva-title small:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ee07f;margin-right:5px;vertical-align:1px}
+.dva-lang{border:1px solid #ffffff55;background:#ffffff1a;color:#fff;border-radius:30px;padding:6px 10px;display:flex;gap:6px;align-items:center;font-size:11px;cursor:pointer}
+.dva-lang i{width:1px;height:10px;background:#ffffff80}
+.dva-lang span{opacity:.6}.dva-lang span.on{opacity:1;font-weight:700}
+.dva-icon{width:34px;height:34px;flex:none;border:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:inherit;cursor:pointer}
+.dva-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dva-head .dva-icon:hover{background:#ffffff22}
+.dva-voz[aria-pressed=false]{opacity:.7}
+.dva-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--dva-soft);scroll-behavior:smooth}
+.dva-msg{max-width:86%;padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.dva-bot{align-self:flex-start;background:var(--dva-bg);color:var(--dva-ink);border-bottom-left-radius:4px;box-shadow:0 2px 8px #0b336112}
+.dva-user{align-self:flex-end;background:var(--dva-blue);color:#fff;border-bottom-right-radius:4px}
+.dva-typing{color:var(--dva-muted);font-style:italic}
+.dva-links{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:92%}
+.dva-link{display:inline-flex;align-items:center;padding:7px 12px;border-radius:30px;font-size:12px;font-weight:600;background:var(--dva-bg);color:var(--dva-blue);border:1px solid var(--dva-blue)}
+[data-theme=dark] .dva-link{color:#7fbcff;border-color:#7fbcff}
+.dva-link.dva-wa{background:#25d366;border-color:#25d366;color:#0b2a1c}
+.dva-chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px 4px;max-height:132px;overflow-y:auto;background:var(--dva-bg);border-top:1px solid var(--dva-line)}
+.dva-chips:empty{display:none}
+.dva-chip{border:1px solid var(--dva-line);background:var(--dva-soft);color:var(--dva-ink);border-radius:30px;padding:7px 12px;font-size:12px;font-weight:500;cursor:pointer;text-align:left}
+.dva-chip:hover{border-color:var(--dva-blue);color:var(--dva-blue)}
+[data-theme=dark] .dva-chip:hover{color:#7fbcff;border-color:#7fbcff}
+.dva-form{display:flex;align-items:center;gap:6px;padding:10px 10px 4px 12px;background:var(--dva-bg)}
+.dva-input{flex:1;min-width:0;border:1px solid var(--dva-line);background:var(--dva-soft);color:var(--dva-ink);border-radius:30px;padding:10px 14px;font:inherit;font-size:16px}
+@media(min-width:651px){.dva-input{font-size:13.5px}}
+.dva-input::placeholder{color:var(--dva-muted)}
+.dva-send{background:var(--dva-blue);color:#fff}
+.dva-send svg{fill:currentColor;stroke:none}
+.dva-mic{color:var(--dva-blue);border:1px solid var(--dva-line)}
+[data-theme=dark] .dva-mic{color:#7fbcff}
+.dva-mic.on{background:#e0383e;color:#fff;border-color:#e0383e;animation:dva-pulse 1.2s infinite}
+.dva-aviso{margin:0;padding:2px 14px 9px;font-size:10.5px;color:var(--dva-muted);background:var(--dva-bg);text-align:center}
+@keyframes dva-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes dva-live{0%{box-shadow:0 0 0 0 #25d36699}70%{box-shadow:0 0 0 7px #25d36600}100%{box-shadow:0 0 0 0 #25d36600}}
+@keyframes dva-pulse{50%{box-shadow:0 0 0 6px #e0383e33}}
+@media(max-width:650px){.dva-panel{right:8px;left:8px;width:auto;bottom:calc(var(--dva-gap) + 70px);height:min(560px,calc(100dvh - var(--dva-gap) - 84px))}.dva-hint{max-width:180px}}
+@media(prefers-reduced-motion:reduce){.dva-hint,.dva-panel{animation:none}.dva-mic.on,.dva-online{animation:none}.dva-launcher{transition:none}.dva-log{scroll-behavior:auto}}
+body:has(dialog[open]) .dva,body:has(.lightbox[open]) .dva{display:none}
+@media print{.dva{display:none}}
