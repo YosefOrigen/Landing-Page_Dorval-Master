@@ -21,7 +21,13 @@
         "precio": "US$330,000 (negociable)",
         "resumen": "Casa moderna y amplia, pensada para disfrutar en familia. 180 m² de construcción en un solar de 329 m². 3 habitaciones más estar y parqueo para 3 vehículos.",
         "detalles": "Segundo piso: habitación principal con walk-in closet y baño privado, y dos habitaciones con clóset y baño compartido. Primer piso: estar con baño (ideal como habitación de huéspedes), sala, comedor, cocina y habitación de servicio con baño. Asesor: Miguel Martínez.",
-        "mensaje": "Hola Miguel, me interesa Casa de la Palma en Residencial Las Palmas. Quisiera agendar una visita."
+        "mensaje": "Hola Miguel, me interesa Casa de la Palma en Residencial Las Palmas. Quisiera agendar una visita.",
+        "datos": [
+          "3 hab. + estar",
+          "180 m² const.",
+          "329 m² solar",
+          "3 parqueos"
+        ]
       },
       "en": {
         "nombre": "Casa de la Palma",
@@ -29,8 +35,22 @@
         "precio": "US$330,000 (negotiable)",
         "resumen": "A modern, spacious home designed for family living. 180 m² of construction on a 329 m² lot. 3 bedrooms plus a family room, and parking for 3 vehicles.",
         "detalles": "Upper floor: primary bedroom with walk-in closet and private bathroom, and two bedrooms with closets and a shared bathroom. Ground floor: family room with bathroom (suitable as a guest room), living room, dining room, kitchen and service room with bathroom. Advisor: Miguel Martínez.",
-        "mensaje": "Hello Miguel, I'm interested in Casa de la Palma at Residencial Las Palmas. I'd like to schedule a viewing."
-      }
+        "mensaje": "Hello Miguel, I'm interested in Casa de la Palma at Residencial Las Palmas. I'd like to schedule a viewing.",
+        "datos": [
+          "3 bed + family room",
+          "180 m² built",
+          "329 m² lot",
+          "3 parking"
+        ]
+      },
+      "fotos": [
+        "/images/casa-de-la-palma/casa-de-la-palma-00-portada-480.webp",
+        "/images/casa-de-la-palma/casa-de-la-palma-01-fachada-480.webp",
+        "/images/casa-de-la-palma/casa-de-la-palma-02-fachada-480.webp",
+        "/images/casa-de-la-palma/casa-de-la-palma-03-jardin-480.webp",
+        "/images/casa-de-la-palma/casa-de-la-palma-04-patio-480.webp",
+        "/images/casa-de-la-palma/casa-de-la-palma-05-sala-480.webp"
+      ]
     },
     {
       "id": "villa-amueblada",
@@ -44,7 +64,13 @@
         "precio": "US$2,700,000 (se reciben ofertas razonables)",
         "resumen": "Villa de dos niveles, totalmente amueblada, con piscina, jacuzzi y tobogán. 950 m² de construcción, solar de 1,221 m² y 1,400 m² de áreas verdes. 6 habitaciones con baño privado más habitación de servicio.",
         "detalles": "Baño de visitas y dos baños en el área de la piscina. Dos salas (una con doble altura) y dos cocinas, una fría y una caliente. Gazebo. Marquesina para 3 vehículos y espacio frontal para unos 9 más. Tasación del Banco de Reservas hace dos años: US$3,120,000.",
-        "mensaje": "Hola, me interesa la villa amueblada en venta por US$2,700,000. Quisiera recibir más información y coordinar una visita."
+        "mensaje": "Hola, me interesa la villa amueblada en venta por US$2,700,000. Quisiera recibir más información y coordinar una visita.",
+        "datos": [
+          "6 hab. + servicio",
+          "950 m² const.",
+          "1,221 m² solar",
+          "Piscina y jacuzzi"
+        ]
       },
       "en": {
         "nombre": "Furnished villa with pool",
@@ -52,8 +78,22 @@
         "precio": "US$2,700,000 (reasonable offers welcome)",
         "resumen": "Fully furnished, two-level villa with a pool, jacuzzi and waterslide. 950 m² of construction, a 1,221 m² lot and 1,400 m² of green areas. 6 bedrooms with private bathrooms plus a service bedroom.",
         "detalles": "Guest bathroom and two bathrooms in the pool area. Two living rooms (one double-height) and two kitchens, one cold and one hot. Gazebo. Covered parking for 3 vehicles and front parking for about 9 more. Appraised by Banco de Reservas two years ago at US$3,120,000.",
-        "mensaje": "Hello, I'm interested in the furnished villa for sale at US$2,700,000. I'd like more information and to arrange a viewing."
-      }
+        "mensaje": "Hello, I'm interested in the furnished villa for sale at US$2,700,000. I'd like more information and to arrange a viewing.",
+        "datos": [
+          "6 bed + service",
+          "950 m² built",
+          "1,221 m² lot",
+          "Pool & jacuzzi"
+        ]
+      },
+      "fotos": [
+        "/images/villa-en-venta/villa-venta-01-480.webp",
+        "/images/villa-en-venta/villa-venta-02-480.webp",
+        "/images/villa-en-venta/villa-venta-03-480.webp",
+        "/images/villa-en-venta/villa-venta-04-480.webp",
+        "/images/villa-en-venta/villa-venta-05-480.webp",
+        "/images/villa-en-venta/villa-venta-06-480.webp"
+      ]
     },
     {
       "id": "solar-casa-de-campo",
@@ -67,7 +107,11 @@
         "precio": "US$2,800,000",
         "resumen": "Solar de 2,835 m² en Casa de Campo, una oportunidad para desarrollar o invertir.",
         "detalles": "Escríbenos por WhatsApp para recibir planos, ubicación exacta y condiciones.",
-        "mensaje": "Hola, me interesa el solar en venta en Casa de Campo de 2,835 m². Quisiera recibir más información."
+        "mensaje": "Hola, me interesa el solar en venta en Casa de Campo de 2,835 m². Quisiera recibir más información.",
+        "datos": [
+          "2,835 m²",
+          "Casa de Campo"
+        ]
       },
       "en": {
         "nombre": "Lot in Casa de Campo",
@@ -75,8 +119,18 @@
         "precio": "US$2,800,000",
         "resumen": "A 2,835 m² lot in Casa de Campo, an opportunity to develop or invest.",
         "detalles": "Message us on WhatsApp for plans, the exact location and terms.",
-        "mensaje": "Hello, I'm interested in the 2,835 m² lot for sale in Casa de Campo. I'd like more information."
-      }
+        "mensaje": "Hello, I'm interested in the 2,835 m² lot for sale in Casa de Campo. I'd like more information.",
+        "datos": [
+          "2,835 m²",
+          "Casa de Campo"
+        ]
+      },
+      "fotos": [
+        "/images/casa-de-campo/solar-casa-de-campo-01-480.webp",
+        "/images/casa-de-campo/solar-casa-de-campo-02-480.webp",
+        "/images/casa-de-campo/solar-casa-de-campo-03-480.webp",
+        "/images/casa-de-campo/solar-casa-de-campo-04-480.webp"
+      ]
     },
     {
       "id": "villa-casa-de-campo",
@@ -90,7 +144,13 @@
         "precio": "US$5,000,000 (venta). También disponible para renta a corto plazo.",
         "resumen": "Villa en una comunidad privada y exclusiva, con vista al campo de golf. 5 habitaciones, 6 baños, 930 m² de construcción en 1,200 m² de terreno.",
         "detalles": "Dos salas, cocina y comedor. Piscina con jacuzzi y gazebo. Área de lavado y de servicio. Disponible para renta a corto plazo: consulta tarifas y disponibilidad por WhatsApp.",
-        "mensaje": "Hola, me interesa la villa con vista al campo de golf en Casa de Campo. Quisiera más información y disponibilidad."
+        "mensaje": "Hola, me interesa la villa con vista al campo de golf en Casa de Campo. Quisiera más información y disponibilidad.",
+        "datos": [
+          "5 hab.",
+          "6 baños",
+          "930 m² const.",
+          "Vista al golf"
+        ]
       },
       "en": {
         "nombre": "Villa overlooking the golf course",
@@ -98,8 +158,22 @@
         "precio": "US$5,000,000 (sale). Also available for short-term rental.",
         "resumen": "Villa in a private, exclusive community overlooking the golf course. 5 bedrooms, 6 bathrooms, 930 m² of construction on a 1,200 m² lot.",
         "detalles": "Two living rooms, kitchen and dining room. Pool with jacuzzi and gazebo. Laundry and service areas. Available for short-term rental: ask about rates and availability on WhatsApp.",
-        "mensaje": "Hello, I'm interested in the villa overlooking the golf course in Casa de Campo. I'd like more information and availability."
-      }
+        "mensaje": "Hello, I'm interested in the villa overlooking the golf course in Casa de Campo. I'd like more information and availability.",
+        "datos": [
+          "5 bed",
+          "6 bath",
+          "930 m² built",
+          "Golf view"
+        ]
+      },
+      "fotos": [
+        "/images/villa-casa-de-campo/villa-casa-de-campo-08-480.webp",
+        "/images/villa-casa-de-campo/villa-casa-de-campo-01-480.webp",
+        "/images/villa-casa-de-campo/villa-casa-de-campo-02-480.webp",
+        "/images/villa-casa-de-campo/villa-casa-de-campo-03-480.webp",
+        "/images/villa-casa-de-campo/villa-casa-de-campo-04-480.webp",
+        "/images/villa-casa-de-campo/villa-casa-de-campo-05-480.webp"
+      ]
     },
     {
       "id": "villa-exclusiva-casa-de-campo",
@@ -113,7 +187,13 @@
         "precio": "US$35,000,000",
         "resumen": "Residencia de lujo contemporáneo con vistas al Río Chavón. 6 habitaciones, 8.5 baños, 4,102 m² de construcción en 9,727 m² de terreno.",
         "detalles": "Arquitectura contemporánea de alto nivel, piscina privada, amplias terrazas y jardines, áreas sociales interiores y exteriores, y acabados de lujo. Visitas privadas con cita.",
-        "mensaje": "Hola, me interesa la Exclusiva Villa de Lujo en Casa de Campo. Quisiera coordinar una visita privada."
+        "mensaje": "Hola, me interesa la Exclusiva Villa de Lujo en Casa de Campo. Quisiera coordinar una visita privada.",
+        "datos": [
+          "6 hab.",
+          "8.5 baños",
+          "4,102 m² const.",
+          "Vista al Chavón"
+        ]
       },
       "en": {
         "nombre": "Exclusive Luxury Villa in Casa de Campo",
@@ -121,8 +201,48 @@
         "precio": "US$35,000,000",
         "resumen": "Contemporary luxury residence with views of the Río Chavón. 6 bedrooms, 8.5 bathrooms, 4,102 m² of construction on a 9,727 m² lot.",
         "detalles": "High-end contemporary architecture, private pool, expansive terraces and gardens, indoor and outdoor social areas, and luxury finishes. Private viewings by appointment.",
-        "mensaje": "Hello, I'm interested in the Exclusive Luxury Villa in Casa de Campo. I'd like to arrange a private viewing."
-      }
+        "mensaje": "Hello, I'm interested in the Exclusive Luxury Villa in Casa de Campo. I'd like to arrange a private viewing.",
+        "datos": [
+          "6 bed",
+          "8.5 bath",
+          "4,102 m² built",
+          "Chavón view"
+        ]
+      },
+      "fotos": [
+        "/images/villa-super-lujo/villa-lujo-20-480.webp",
+        "/images/villa-super-lujo/villa-lujo-01-480.webp",
+        "/images/villa-super-lujo/villa-lujo-02-480.webp",
+        "/images/villa-super-lujo/villa-lujo-03-480.webp",
+        "/images/villa-super-lujo/villa-lujo-04-480.webp",
+        "/images/villa-super-lujo/villa-lujo-05-480.webp"
+      ]
     }
-  ]
+  ],
+  "secciones": {
+    "propiedades": {
+      "url": "/propiedades",
+      "ancla": "",
+      "es": "Catálogo de propiedades",
+      "en": "Property catalog"
+    },
+    "servicios": {
+      "url": "/#servicios",
+      "ancla": "servicios",
+      "es": "Servicios",
+      "en": "Services"
+    },
+    "nosotros": {
+      "url": "/#nosotros",
+      "ancla": "nosotros",
+      "es": "Quiénes somos",
+      "en": "About us"
+    },
+    "contacto": {
+      "url": "/#contacto",
+      "ancla": "contacto",
+      "es": "Contacto",
+      "en": "Contact"
+    }
+  }
 }

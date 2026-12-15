@@ -35,6 +35,10 @@
       sinIA: 'Esa pregunta la responde mejor un asesor. Escríbenos por WhatsApp y te contestamos enseguida, o elige una opción del menú.',
       otraCosa: '¿Te ayudo con algo más?',
       aviso: 'Asistente automático: confirma precios y disponibilidad con un asesor.',
+      verAqui: 'Ver en esta página', similares: 'Propiedades similares', similaresTxt: 'Estas opciones se parecen:', irA: (s) => `Ir a ${s}`,
+      enPagina: (n) => `¡Hola! Veo que estás mirando ${n}. Te dejo un resumen. Pregúntame lo que quieras sobre ella: precio, espacios, visitas…`,
+      sugProp: [['¿Qué incluye?', 'incluye'], ['¿Se puede negociar el precio?', 'precio']], asesorConfirma: 'Un asesor te lo confirma por WhatsApp.', fotoDe: (n, i, k) => `${n}, foto ${i} de ${k}`,
+      llevando: (s) => `Te llevo a ${s}.`,
     },
     en: {
       abrir: 'Open virtual assistant', cerrar: 'Close assistant', titulo: 'Dorval Master Assistant', estado: 'Online',
@@ -60,6 +64,10 @@
       sinIA: 'An advisor can answer that best. Message us on WhatsApp and we will reply right away, or choose an option from the menu.',
       otraCosa: 'Anything else I can help with?',
       aviso: 'Automated assistant: please confirm prices and availability with an advisor.',
+      verAqui: 'See it on this page', similares: 'Similar properties', similaresTxt: 'These options are similar:', irA: (s) => `Go to ${s}`,
+      enPagina: (n) => `Hi! I see you're looking at ${n}. Here's a summary. Ask me anything about it: price, spaces, viewings…`,
+      sugProp: [['What does it include?', 'incluye'], ['Is the price negotiable?', 'precio']], asesorConfirma: 'An advisor will confirm it on WhatsApp.', fotoDe: (n, i, k) => `${n}, photo ${i} of ${k}`,
+      llevando: (s) => `Taking you to ${s}.`,
     },
   };
 
@@ -70,6 +78,7 @@
   let abierto = false;
   let iniciado = false;
   let ocupado = false;
+  let ultima = null; // última propiedad mostrada (contexto para la IA)
 
   const t = () => T[lang];
   const wa = (msg) => `https://wa.me/${(datos && datos.empresa.whatsapp) || '18092650215'}?text=${encodeURIComponent(msg)}`;
@@ -147,7 +156,9 @@
   }
 
   // ---------- Mensajes ----------
-  function scroll() { log.scrollTop = log.scrollHeight; }
+  // Deja la última pregunta arriba y su respuesta debajo, para leerla desde el principio.
+  let marca = null;
+  function scroll() { requestAnimationFrame(() => { log.scrollTop = marca ? Math.min(marca.offsetTop - 8, log.scrollHeight) : log.scrollHeight; }); }
   function decir(texto, { hablar = true } = {}) {
     const b = el('div', 'dva-msg dva-bot');
     b.textContent = texto;
@@ -155,7 +166,7 @@
     if (hablar) leer(texto);
     return b;
   }
-  function usuario(texto) { log.appendChild(el('div', 'dva-msg dva-user', texto)); scroll(); }
+  function usuario(texto) { marca = el('div', 'dva-msg dva-user', texto); log.appendChild(marca); scroll(); }
   function enlaces(lista) {
     const w = el('div', 'dva-links');
     lista.forEach(([txt, href, cls]) => {
@@ -251,6 +262,8 @@
       volver(); return;
     }
     decir(intro || t().encontradas(props.length));
+    if (props.length === 1) { tarjeta(props[0]); sugerirProp(props[0]); return; }
+    carrusel(props);
     opciones([...props.map((p) => [`${p[lang].nombre} · ${precioCorto(p)}`, () => propiedad(p)]), [t().menu.inicio, () => { decir(t().otraCosa); menu(); }]]);
   }
   function verPropiedades() { listar(datos.propiedades, t().listaProp); }
@@ -269,19 +282,102 @@
   }
   function propiedad(p, detalle = false) {
     const d = p[lang];
-    if (detalle) decir(d.detalles);
-    else decir(`${d.nombre}. ${t().precio}: ${d.precio.replace(/\.$/, '')}. ${t().ubicacion}: ${d.ubicacion}. ${d.resumen}`);
-    enlaces([[t().verFicha, ficha(p)], [t().whatsapp, wa(d.mensaje), 'dva-wa']]);
-    volver(detalle ? [] : [[t().masDetalles, () => propiedad(p, true)]]);
+    ultima = p.id;
+    if (detalle) {
+      decir(d.detalles);
+      enlaces([[t().verFicha, ficha(p)], [t().whatsapp, wa(d.mensaje), 'dva-wa']]);
+      volver([[t().similares, () => similares(p)]]);
+      return;
+    }
+    decir(`${d.nombre}: ${d.resumen.split('. ')[0].replace(/\.$/, '')}. ${t().precio}: ${d.precio.replace(/\.$/, '')}.`);
+    tarjeta(p);
+    sugerirProp(p);
+  }
+  function sugerirProp(p) {
+    ultima = p.id;
+    opciones([
+      [t().masDetalles, () => propiedad(p, true)],
+      ...t().sugProp.map(([q, clave]) => [q, () => { usuario(q); preguntar(q, { yaMostrada: true, clave }); }]),
+      [t().menu.visita, visita],
+      [t().similares, () => similares(p)],
+      [t().menu.inicio, () => { decir(t().otraCosa); menu(); }],
+    ]);
+  }
+  function similares(p) {
+    const otros = datos.propiedades.filter((x) => x.id !== p.id)
+      .sort((a, b) => (a.tipo === p.tipo ? 0 : 1) - (b.tipo === p.tipo ? 0 : 1) || Math.abs(Math.log(a.precio / p.precio)) - Math.abs(Math.log(b.precio / p.precio)))
+      .slice(0, 3);
+    listar(otros, t().similaresTxt);
+  }
+
+  // ---------- Tarjetas de propiedad y secciones de la web ----------
+  function enEstaPagina(id) {
+    const n = document.getElementById(id);
+    return n && !root.contains(n) ? n : null;
+  }
+  function llevarA(nodo, nombre) {
+    decir(t().llevando(nombre), { hablar: false });
+    if (matchMedia('(max-width: 650px)').matches) cerrar(); // en celular se cierra para dejar ver la sección
+    nodo.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  }
+  function seccion(clave) {
+    const s = datos.secciones && datos.secciones[clave];
+    if (!s) return;
+    const nombre = s[lang];
+    const nodo = s.ancla && enEstaPagina(s.ancla);
+    const b = el('button', 'dva-link dva-sec', t().irA(nombre) + ' →');
+    b.type = 'button';
+    b.addEventListener('click', () => {
+      if (nodo) llevarA(nodo, nombre);
+      else location.href = (lang === 'en' ? '/en' : '') + s.url;
+    });
+    const w = el('div', 'dva-links'); w.appendChild(b); log.appendChild(w); scroll();
+  }
+  function tarjeta(p, compacta = false) {
+    const d = p[lang];
+    const c = el('article', 'dva-card' + (compacta ? ' dva-card-mini' : ''));
+    const g = el('div', 'dva-gal');
+    const fotos = compacta ? p.fotos.slice(0, 1) : p.fotos;
+    fotos.forEach((src, i) => {
+      const img = el('img'); img.src = src; img.loading = 'lazy'; img.decoding = 'async';
+      img.alt = t().fotoDe(d.nombre, i + 1, fotos.length); img.width = 480; img.height = 320;
+      g.appendChild(img);
+    });
+    const tag = el('span', 'dva-price', precioCorto(p));
+    const wrapG = el('div', 'dva-galwrap'); wrapG.append(g, tag);
+    if (fotos.length > 1) { const n = el('span', 'dva-count', `1/${fotos.length}`); wrapG.appendChild(n); g.addEventListener('scroll', () => { n.textContent = `${Math.round(g.scrollLeft / g.clientWidth) + 1}/${fotos.length}`; }, { passive: true }); }
+    c.appendChild(wrapG);
+    const body = el('div', 'dva-cbody');
+    body.append(el('strong', 'dva-cname', d.nombre), el('span', 'dva-cloc', d.ubicacion));
+    if (!compacta) { const ds = el('div', 'dva-facts'); d.datos.forEach((x) => ds.appendChild(el('span', '', x))); body.appendChild(ds); }
+    const acc = el('div', 'dva-cact');
+    const aqui = enEstaPagina(p.id);
+    if (aqui && !compacta) { const b = el('button', 'dva-link', t().verAqui); b.type = 'button'; b.addEventListener('click', () => llevarA(aqui, d.nombre)); acc.appendChild(b); }
+    const f = el('a', 'dva-link', compacta ? (lang === 'en' ? 'View' : 'Ver') : t().verFicha);
+    f.href = ficha(p);
+    if (compacta) { f.addEventListener('click', (e) => { e.preventDefault(); usuario(d.nombre); propiedad(p); }); }
+    acc.appendChild(f);
+    if (!compacta) { const w = el('a', 'dva-link dva-wa', 'WhatsApp'); w.href = wa(d.mensaje); w.target = '_blank'; w.rel = 'noopener noreferrer'; acc.appendChild(w); }
+    body.appendChild(acc);
+    c.appendChild(body);
+    log.appendChild(c); scroll();
+    return c;
+  }
+  function carrusel(props) {
+    const w = el('div', 'dva-carrusel');
+    log.appendChild(w);
+    props.forEach((p) => { const c = tarjeta(p, true); w.appendChild(c); });
+    scroll();
   }
   function alquiler() {
     const r = datos.propiedades.filter((p) => p.alquiler);
-    if (r.length === 1) { decir(t().alquilerTxt, { hablar: false }); propiedad(r[0]); return; }
+    if (r.length === 1) { decir(t().alquilerTxt); tarjeta(r[0]); sugerirProp(r[0]); return; }
     listar(r);
   }
   function servicios() {
     decir(datos.empresa[lang]);
     enlaces([[t().whatsapp, wa(lang === 'en' ? "Hello, I'd like information about your services." : 'Hola, quisiera información sobre sus servicios.'), 'dva-wa']]);
+    seccion('servicios');
     volver();
   }
   function irWhatsapp() {
@@ -292,7 +388,8 @@
   }
   function visita() {
     decir(t().visitaTxt);
-    enlaces([[t().whatsapp, wa(t().visitaMsg), 'dva-wa'], ['1809-265-0215', 'tel:+18092650215'], ['Email', 'mailto:Ventasdorvalmaster@gmail.com']]);
+    const p = ultima && datos.propiedades.find((x) => x.id === ultima);
+    enlaces([[t().whatsapp, wa(p ? p[lang].mensaje : t().visitaMsg), 'dva-wa'], ['1809-265-0215', 'tel:+18092650215'], ['Email', 'mailto:Ventasdorvalmaster@gmail.com']]);
     volver();
   }
 
@@ -322,13 +419,13 @@
     return null;
   }
 
-  function escribiendo() { const b = el('div', 'dva-msg dva-bot dva-typing', t().pensando); log.appendChild(b); scroll(); return b; }
+  function escribiendo() { const b = el('div', 'dva-msg dva-bot dva-typing'); b.setAttribute('aria-label', t().pensando); b.innerHTML = '<i></i><i></i><i></i>'; log.appendChild(b); scroll(); return b; }
 
-  async function preguntar(q) {
+  async function preguntar(q, { yaMostrada = false, clave = null } = {}) {
     if (ocupado) return;
-    usuario(q);
+    if (!yaMostrada) usuario(q);
     chips.innerHTML = '';
-    const local = intencion(q);
+    const local = yaMostrada ? null : intencion(q);
     // Pregunta corta que el menú ya cubre: respuesta inmediata, sin gastar cuota de IA.
     if (local && local.corta) { local.fn(); return; }
     ocupado = true;
@@ -339,7 +436,7 @@
       const r = await fetch('/api/asistente', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ idioma: lang, mensajes: [...historial, { role: 'user', content: q }].slice(-8) }),
+        body: JSON.stringify({ idioma: lang, pagina: propiedadDePagina(), ultima, mensajes: [...historial, { role: 'user', content: q }].slice(-8) }),
         signal: ctrl.signal,
       });
       clearTimeout(tm);
@@ -349,13 +446,24 @@
       historial.push({ role: 'user', content: q }, { role: 'assistant', content: j.respuesta });
       historial = historial.slice(-8);
       decir(j.respuesta);
-      const p = j.propiedad && datos.propiedades.find((x) => x.id === j.propiedad);
-      enlaces(p ? [[t().verFicha, ficha(p)], [t().whatsapp, wa(p[lang].mensaje), 'dva-wa']] : [[t().whatsapp, wa(t().asesorMsg), 'dva-wa']]);
-      volver();
+      const ps = (j.propiedades || []).map((id) => datos.propiedades.find((x) => x.id === id)).filter(Boolean).slice(0, 4);
+      // Si la respuesta es sobre la propiedad que ya está en pantalla, no se repite la tarjeta.
+      const nuevas = yaMostrada ? ps.filter((p) => p.id !== ultima) : ps;
+      if (nuevas.length === 1) tarjeta(nuevas[0]);
+      else if (nuevas.length > 1) carrusel(nuevas);
+      (j.secciones || []).slice(0, 2).forEach(seccion);
+      if (ps.length === 1) sugerirProp(ps[0]);
+      else { if (!ps.length) enlaces([[t().whatsapp, wa(t().asesorMsg), 'dva-wa']]); volver(); }
     } catch (e) {
       tip.remove();
       // Sin IA (cuota agotada, sin conexión o error): menú o WhatsApp.
       if (local) local.fn();
+      else if (yaMostrada && ultima) {
+        const p = datos.propiedades.find((x) => x.id === ultima);
+        decir(clave === 'precio' ? `${t().precio}: ${p[lang].precio} ${t().asesorConfirma}` : p[lang].detalles);
+        enlaces([[t().whatsapp, wa(p[lang].mensaje), 'dva-wa']]);
+        sugerirProp(p);
+      }
       else { decir(t().sinIA); enlaces([[t().whatsapp, wa(t().asesorMsg), 'dva-wa']]); menu(); }
     } finally { ocupado = false; }
   }
@@ -369,6 +477,10 @@
   });
 
   // ---------- Abrir, cerrar, idioma, voz ----------
+  function propiedadDePagina() {
+    const m = location.pathname.match(/\/propiedad\/([a-z0-9-]+?)(?:\.html)?\/?$/);
+    return m ? m[1] : null;
+  }
   async function cargar() {
     if (datos) return;
     const r = await fetch('/asistente-datos.json', { cache: 'no-cache' });
@@ -385,8 +497,10 @@
     if (!iniciado) {
       try { await cargar(); } catch (e) { decir(t().sinIA, { hablar: false }); enlaces([[t().whatsapp, wa(t().asesorMsg), 'dva-wa']]); return; }
       iniciado = true;
-      decir(t().hola);
-      menu();
+      const pg = propiedadDePagina() && datos.propiedades.find((x) => x.id === propiedadDePagina());
+      if (pg) { decir(t().enPagina(pg[lang].nombre)); tarjeta(pg); sugerirProp(pg); }
+      else { decir(t().hola); menu(); }
+      requestAnimationFrame(() => requestAnimationFrame(() => { log.scrollTop = 0; }));
     }
     if (matchMedia('(pointer: fine)').matches) setTimeout(() => input.focus({ preventScroll: true }), 60); // en celular no abre el teclado solo
   }
