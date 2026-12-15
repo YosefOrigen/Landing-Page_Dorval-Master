@@ -109,3 +109,15 @@ if (v360) {
   });
   sync();
 })();
+
+// Botón ES/EN: si la página tiene versión en el otro idioma, va a esa dirección (así Google ve las dos).
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest && e.target.closest('.language');
+  if (!btn) return;
+  const other = document.documentElement.lang === 'en' ? 'es' : 'en';
+  const link = document.querySelector(`link[rel="alternate"][hreflang="${other}"]`);
+  if (!link) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const url = new URL(link.href);
+  location.href = url.pathname + location.hash; // misma web en la que se está (local o publicada)
+}, true);

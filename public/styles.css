@@ -592,3 +592,29 @@ body,.site-header,.featured-property,.value-card,.area-card,.purpose-card,.capab
 html[data-theme=dark] .hero-caption{background:#0f2547;box-shadow:0 4px 16px #0006}
 @media(min-width:901px){.site-header .nav{order:2}.theme-toggle{order:3}}
 @media(max-width:650px){html[data-theme=dark] .hero-shade{background:linear-gradient(180deg,#0a1d38 0%,#0a1d3800 22%)}}
+/* Logo blanco en la cabecera con modo oscuro */
+.brand-logo-dark{display:none}
+html[data-theme=dark] .site-header .brand-logo:not(.brand-logo-dark){display:none}
+html[data-theme=dark] .site-header .brand-logo-dark{display:block}
+/* Páginas individuales de propiedad */
+.property-info h1{font:700 clamp(27px,3vw,38px)/1.1 Poppins,sans-serif;letter-spacing:-1px;color:var(--navy);margin:0}
+@media(max-width:650px){.property-info h1{font-size:clamp(25px,8vw,32px);overflow-wrap:anywhere}}
+html[data-theme=dark] .property-info h1{color:#eaf2fc}
+.property-page .property-catalog{padding-top:34px}
+.breadcrumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:1120px;margin:0 auto 6px;font-size:13px;color:var(--muted)}
+.breadcrumb a{color:var(--blue);font-weight:600;text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.other-properties{max-width:1120px;margin:34px auto 0}
+.other-properties h2{font:700 clamp(22px,2.4vw,28px)/1.2 Poppins,sans-serif;color:var(--navy);margin:0 0 14px;text-align:left}
+.other-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.other-list a{display:block;height:100%;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;text-decoration:none;color:var(--navy);transition:transform .25s,box-shadow .25s}
+.other-list a:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.other-list img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.other-list span{display:block;padding:10px 12px 2px;font-weight:700;font-size:15px}
+.other-list small{display:block;padding:0 12px 12px;color:var(--muted);font-size:13px}
+html[data-theme=dark] .other-list a{background:#0f2547;border-color:#1e3b62;color:#eaf2fc}
+html[data-theme=dark] .other-list small{color:#a9bdd4}
+html[data-theme=dark] .other-properties h2{color:#eaf2fc}
+.property-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:600;color:var(--blue);text-decoration:none}
+.property-link:hover{text-decoration:underline}
+html[data-theme=dark] .property-link{color:#5aa9ff}

@@ -1,5 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://dorvalmasterrd.com/</loc></url>
-  <url><loc>https://dorvalmasterrd.com/propiedades</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://dorvalmasterrd.com/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dorvalmasterrd.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dorvalmasterrd.com/en/"/>
+  </url>
+  <url>
+    <loc>https://dorvalmasterrd.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dorvalmasterrd.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dorvalmasterrd.com/en/"/>
+  </url>
+  <url>
+    <loc>https://dorvalmasterrd.com/propiedades</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dorvalmasterrd.com/propiedades"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dorvalmasterrd.com/en/propiedades"/>
+  </url>
+  <url>
+    <loc>https://dorvalmasterrd.com/en/propiedades</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dorvalmasterrd.com/propiedades"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dorvalmasterrd.com/en/propiedades"/>
+  </url>
+  <url>
+    <loc>https://dorvalmasterrd.com/propiedad/casa-de-la-palma</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dorvalmasterrd.com/propiedad/casa-de-la-palma"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dorvalmasterrd.com/en/propiedad/casa-de-la-palma"/>
+  </url>
+  <url>
+    <loc>https://dorvalmasterrd.com/en/propiedad/casa-de-la-palma</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dorvalmasterrd.com/propiedad/casa-de-la-palma"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dorvalmasterrd.com/en/propiedad/casa-de-la-palma"/>
+  </url>
+  <url>
+    <loc>https://dorvalmasterrd.com/propiedad/villa-casa-de-campo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dorvalmasterrd.com/propiedad/villa-casa-de-campo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dorvalmasterrd.com/en/propiedad/villa-casa-de-campo"/>
+  </url>
+  <url>
+    <loc>https://dorvalmasterrd.com/en/propiedad/villa-casa-de-campo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dorvalmasterrd.com/propiedad/villa-casa-de-campo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dorvalmasterrd.com/en/propiedad/villa-casa-de-campo"/>
+  </url>
+  <url>
+    <loc>https://dorvalmasterrd.com/propiedad/villa-amueblada</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dorvalmasterrd.com/propiedad/villa-amueblada"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dorvalmasterrd.com/en/propiedad/villa-amueblada"/>
+  </url>
+  <url>
+    <loc>https://dorvalmasterrd.com/en/propiedad/villa-amueblada</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dorvalmasterrd.com/propiedad/villa-amueblada"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dorvalmasterrd.com/en/propiedad/villa-amueblada"/>
+  </url>
+  <url>
+    <loc>https://dorvalmasterrd.com/propiedad/villa-exclusiva-casa-de-campo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dorvalmasterrd.com/propiedad/villa-exclusiva-casa-de-campo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dorvalmasterrd.com/en/propiedad/villa-exclusiva-casa-de-campo"/>
+  </url>
+  <url>
+    <loc>https://dorvalmasterrd.com/en/propiedad/villa-exclusiva-casa-de-campo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dorvalmasterrd.com/propiedad/villa-exclusiva-casa-de-campo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dorvalmasterrd.com/en/propiedad/villa-exclusiva-casa-de-campo"/>
+  </url>
+  <url>
+    <loc>https://dorvalmasterrd.com/propiedad/solar-casa-de-campo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dorvalmasterrd.com/propiedad/solar-casa-de-campo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dorvalmasterrd.com/en/propiedad/solar-casa-de-campo"/>
+  </url>
+  <url>
+    <loc>https://dorvalmasterrd.com/en/propiedad/solar-casa-de-campo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dorvalmasterrd.com/propiedad/solar-casa-de-campo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dorvalmasterrd.com/en/propiedad/solar-casa-de-campo"/>
+  </url>
 </urlset>

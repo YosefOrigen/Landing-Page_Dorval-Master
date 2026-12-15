@@ -55,8 +55,8 @@ function filterCatalog(category) {
     button.classList.toggle('is-active', isActive);
     button.setAttribute('aria-pressed', String(isActive));
   });
-  catalogTitle.textContent = filterTitles[currentLanguage][category];
-  filterStatus.textContent = filterMessages[currentLanguage][category];
+  if (catalogTitle) catalogTitle.textContent = filterTitles[currentLanguage][category];
+  if (filterStatus) filterStatus.textContent = filterMessages[currentLanguage][category];
 }
 
 function languageKey(language) {
@@ -94,8 +94,8 @@ function setLanguage(language) {
   });
   languageButton.setAttribute('title', language === 'es' ? 'Switch language to English' : 'Cambiar idioma a español');
   const activeFilter = filterButtons.find((button) => button.getAttribute('aria-pressed') === 'true')?.dataset.filter || 'all';
-  catalogTitle.textContent = filterTitles[language][activeFilter];
-  filterStatus.textContent = filterMessages[language][activeFilter];
+  if (catalogTitle) catalogTitle.textContent = filterTitles[language][activeFilter];
+  if (filterStatus) filterStatus.textContent = filterMessages[language][activeFilter];
   if (menuToggle) {
     const open = nav.classList.contains('open');
     menuToggle.setAttribute('aria-label', open
