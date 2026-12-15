@@ -454,3 +454,141 @@ body:has(dialog[open]) .wa-float,body:has(.lightbox[open]) .wa-float{display:non
 /* Petición del cliente: texto e icono de WhatsApp en blanco (sombra suave para ayudar a la lectura) */
 .button-whatsapp,.wa-float,.button-whatsapp:hover,.wa-float:hover{color:#fff;text-shadow:0 1px 2px #0003}
 .button-whatsapp .wa-icon,.wa-float .wa-icon{filter:drop-shadow(0 1px 1px #0003)}
+
+/* Visión 360: las etapas giran alrededor del círculo y el texto se mantiene derecho */
+.v360-spin{position:absolute;inset:0;z-index:3}
+.v360-anchor{position:absolute;width:0;height:0}
+.v360-anchor-one{left:50%;top:10%}
+.v360-anchor-two{left:84.64%;top:70%}
+.v360-anchor-three{left:15.36%;top:70%}
+.v360 .v360-anchor .visual-tag{left:0;top:0}
+.v360.is-on .v360-spin{animation:v360-orbit-cw 36s linear 1.8s infinite}
+.v360.is-on .v360-anchor{animation:v360-orbit-ccw 36s linear 1.8s infinite}
+.v360:hover .v360-spin,.v360:hover .v360-anchor{animation-play-state:paused}
+@keyframes v360-orbit-cw{to{rotate:360deg}}
+@keyframes v360-orbit-ccw{to{rotate:-360deg}}
+@media(max-width:900px){.v360-stage{width:min(66%,300px)}.v360 .visual-tag{padding:6px 11px 6px 6px;gap:6px}.v360 .visual-tag strong{font-size:11.5px}.v360 .visual-tag>span{width:22px;height:22px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.v360.is-on .v360-spin,.v360.is-on .v360-anchor{animation:none}}
+@media(max-width:900px){.v360-stage{width:min(76%,320px)}.v360 .visual-center{width:42%;height:42%}.v360 .visual-center>span{font-size:8px;letter-spacing:1px}.v360 .visual-center strong{font-size:38px}.v360 .visual-center small{font-size:9.5px;max-width:86%}}
+@media(max-width:900px){.v360 .visual-center small{font-size:11px;line-height:1.2}}
+
+/* ===== MODO OSCURO (generado) ===== */
+html[data-theme=dark] body{color:#eaf2fc}
+html[data-theme=dark] .site-header{background:#0f2547}
+html[data-theme=dark] .brand{color:#5aa9ff}
+html[data-theme=dark] .nav{color:#eaf2fc}
+html[data-theme=dark] .hero{background:#0b1e3a}
+html[data-theme=dark] .photo-placeholder{background-color:#0b1e3a}
+html[data-theme=dark] .photo-placeholder:after{background:#0b1e3a}
+html[data-theme=dark] .hero-shade{background:linear-gradient(90deg,#0b1e3aed 0%,#0b1e3acd 35%,#0b1e3a12 70%)}
+html[data-theme=dark] .eyebrow{color:#5aa9ff}
+html[data-theme=dark] .hero h1{color:#eaf2fc}
+html[data-theme=dark] .hero-intro{color:#eaf2fc}
+html[data-theme=dark] .button-light,html[data-theme=dark] .button-outline{color:#eaf2fc;background:#0b1e3ab8}
+html[data-theme=dark] .area-card{background:linear-gradient(120deg,#0b1e3a,#0b1e3a);border:1px solid #1e3b62}
+html[data-theme=dark] .area-info h2{color:#eaf2fc}
+html[data-theme=dark] .text-link{color:#5aa9ff}
+html[data-theme=dark] .about{background:#0b1e3a}
+html[data-theme=dark] .about-copy h2{color:#eaf2fc}
+html[data-theme=dark] .about-copy>p:not(.eyebrow){color:#a9bdd4}
+html[data-theme=dark] .about-image:before{background:linear-gradient(115deg,#0b1e3a 0 7%,transparent 7% 100%),linear-gradient(135deg,transparent 0 17%,#066ad0 17.2% 18.4%,transparent 18.6%)}
+html[data-theme=dark] .section-heading h2{color:#eaf2fc}
+html[data-theme=dark] .section-heading>p:last-child{color:#a9bdd4}
+html[data-theme=dark] .project-card{background:#0f2547;border:1px solid #1e3b62}
+html[data-theme=dark] .project-meta{color:#eaf2fc}
+html[data-theme=dark] .project-meta span:last-child{color:#5aa9ff}
+@media(max-width:650px){html[data-theme=dark] .nav{background:#0f2547}}
+@media(max-width:650px){html[data-theme=dark] .nav>a{border-bottom:1px solid #1e3b62}}
+@media(max-width:650px){html[data-theme=dark] .hero-shade{background:linear-gradient(180deg,#0b1e3aed 0%,#0b1e3ade 46%,#0b1e3a15 90%)}}
+html[data-theme=dark] .complete-icon{background:#0b1e3a;color:#5aa9ff}
+html[data-theme=dark] body{background:#0f2547}
+html[data-theme=dark] .about-copy h2{color:#eaf2fc}
+html[data-theme=dark] .service-more-toggle{color:#5aa9ff}
+html[data-theme=dark] .featured-property{border:1px solid #1e3b62;background:#0f2547}
+html[data-theme=dark] .property-gallery{background:#0b1e3a}
+html[data-theme=dark] .property-info h3{color:#eaf2fc}
+html[data-theme=dark] .property-location{color:#5aa9ff}
+html[data-theme=dark] .property-intro{color:#a9bdd4}
+html[data-theme=dark] .property-price strong{color:#eaf2fc}
+html[data-theme=dark] .property-price span{color:#a9bdd4}
+html[data-theme=dark] .property-stats>div{background:#0b1e3a}
+html[data-theme=dark] .property-stats strong{color:#eaf2fc}
+html[data-theme=dark] .property-stats span{color:#a9bdd4}
+html[data-theme=dark] .property-features h4{color:#eaf2fc}
+html[data-theme=dark] .property-features ul{color:#a9bdd4}
+html[data-theme=dark] .property-features>p{color:#eaf2fc}
+html[data-theme=dark] .property-agent{border-top:1px solid #1e3b62}
+html[data-theme=dark] .property-agent p strong{color:#eaf2fc}
+html[data-theme=dark] .property-agent p span{color:#a9bdd4}
+html[data-theme=dark] .property-gallery{background:#0b1e3a}
+html[data-theme=dark] .property-main-photo{background:#0b1e3a}
+html[data-theme=dark] .property-filter{border:1px solid #1e3b62;background:#0f2547;color:#eaf2fc}
+html[data-theme=dark] .catalog-page .section-heading h1{color:#eaf2fc}
+html[data-theme=dark] .catalog-category-heading{border-bottom:1px solid #1e3b62}
+html[data-theme=dark] .catalog-category-heading h2{color:#eaf2fc}
+html[data-theme=dark] .catalog-page .nav a[aria-current="page"]{color:#5aa9ff}
+html[data-theme=dark] .property-thumb{background:#0f2547}
+html[data-theme=dark] .property-details summary{color:#5aa9ff}
+html[data-theme=dark] .property-details summary::after{border:1px solid #1e3b62}
+html[data-theme=dark] .hero-shade{background:linear-gradient(90deg,#0b1e3afa 0%,#0b1e3aeb 30%,#0b1e3a9c 49%,#0b1e3a24 70%,#0b1e3a00 100%)}
+@media(max-width:650px){html[data-theme=dark] .hero-shade{background:linear-gradient(180deg,#0b1e3afa 0%,#0b1e3af0 38%,#0b1e3ad9 54%,#0b1e3a8c 70%,#0b1e3a2e 88%,#0b1e3a00 100%)}}
+html[data-theme=dark] .service-list strong{color:#eaf2fc}
+html[data-theme=dark] .service-list li span{color:#a9bdd4}
+html[data-theme=dark] .purpose-heading h2{color:#eaf2fc}
+html[data-theme=dark] .purpose-card{background:#0b1e3a;border:1px solid #1e3b62}
+html[data-theme=dark] .purpose-card h3{color:#eaf2fc}
+html[data-theme=dark] .purpose-card>p:last-child{color:#a9bdd4}
+html[data-theme=dark] .values-heading h3{color:#eaf2fc}
+html[data-theme=dark] .values-heading>p{color:#a9bdd4}
+html[data-theme=dark] .value-card{background:#0f2547;border:1px solid #1e3b62}
+html[data-theme=dark] .value-card>span{color:#5aa9ff}
+html[data-theme=dark] .value-card h4{color:#eaf2fc}
+html[data-theme=dark] .value-card p{color:#a9bdd4}
+html[data-theme=dark] .service-photo{background-color:#0b1e3a}
+html[data-theme=dark] .about{background:#0b1e3a}
+html[data-theme=dark] .about-copy h2 span{color:#5aa9ff}
+html[data-theme=dark] .about-copy .about-lead{color:#a9bdd4}
+html[data-theme=dark] .capability-item{border:1px solid #1e3b62;background:#0f2547}
+html[data-theme=dark] .capability-icon{background:#0b1e3a;color:#5aa9ff}
+html[data-theme=dark] .capability-icon-light{background:#0b1e3a;color:#eaf2fc}
+html[data-theme=dark] .capability-label{color:#5aa9ff}
+html[data-theme=dark] .capability-text{color:#a9bdd4}
+html[data-theme=dark] body.has-scrolled .site-header{background:#0b1e3aed}
+html[data-theme=dark] .button-light{border-color:#1e3b62;color:#eaf2fc}
+html[data-theme=dark] .hero-caption{color:#eaf2fc}
+html[data-theme=dark] .services-heading h2{color:#eaf2fc}
+html[data-theme=dark] .services-heading>p:last-child{color:#a9bdd4}
+html[data-theme=dark] #servicios.areas .area-card{border:1px solid #1e3b62;background:#0f2547}
+html[data-theme=dark] #servicios.areas .area-info>p:not(.eyebrow){color:#a9bdd4}
+@media(max-width:650px){html[data-theme=dark] .hero{background:#0b1e3a}}
+@media(max-width:650px){html[data-theme=dark] .hero-shade{background:linear-gradient(180deg,#0b1e3a 0%,#0b1e3a00 22%)}}
+html[data-theme=dark] .hero h1 span{color:#5aa9ff}
+/* Ajustes manuales del modo oscuro */
+html[data-theme=dark]{color-scheme:dark}
+html[data-theme=dark] body{background:#061427;color:#dbe6f3}
+html[data-theme=dark] .site-header{background:#081a33;box-shadow:0 3px 18px #0006}
+html[data-theme=dark] .nav{background:#081a33}
+html[data-theme=dark] .menu-toggle span{background:#eaf2fc}
+html[data-theme=dark] .hero{background:#0a1d38}
+html[data-theme=dark] .hero-shade{background:linear-gradient(90deg,#061427f7 0%,#061427e6 38%,#06142799 55%,#06142700 72%)}
+html[data-theme=dark] .featured-property,html[data-theme=dark] .area-card,html[data-theme=dark] .value-card,html[data-theme=dark] .capability-item,html[data-theme=dark] .purpose-card{box-shadow:0 18px 45px #0007}
+html[data-theme=dark] .language{background:#1a3f73}
+html[data-theme=dark] img{filter:none}
+html[data-theme=dark] .theme-toggle{background:#0f2547;border-color:#1e3b62;color:#ffd36b}
+
+/* Botón de modo claro/oscuro */
+.theme-toggle{display:grid;place-items:center;width:44px;height:44px;margin-left:14px;flex:none;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--navy);cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.theme-toggle:hover{transform:rotate(-12deg)}
+.theme-toggle svg{width:20px;height:20px;grid-area:1/1;fill:currentColor;stroke:currentColor;stroke-width:0}
+.theme-toggle .ico-sun{fill:none;stroke-width:1.8;stroke-linecap:round}
+.theme-toggle .ico-sun circle{fill:currentColor}
+.theme-toggle .ico-sun{display:none}
+html[data-theme=dark] .theme-toggle .ico-sun{display:block}
+html[data-theme=dark] .theme-toggle .ico-moon{display:none}
+.site-header .nav{margin-left:auto}
+@media(max-width:900px){.theme-toggle{margin-left:auto;margin-right:6px}}
+body,.site-header,.featured-property,.value-card,.area-card,.purpose-card,.capability-item,.about,.hero{transition:background-color .35s ease,color .35s ease}
+@media(prefers-reduced-motion:reduce){.theme-toggle,body,.site-header{transition:none}}
+html[data-theme=dark] .hero-caption{background:#0f2547;box-shadow:0 4px 16px #0006}
+@media(min-width:901px){.site-header .nav{order:2}.theme-toggle{order:3}}
+@media(max-width:650px){html[data-theme=dark] .hero-shade{background:linear-gradient(180deg,#0a1d38 0%,#0a1d3800 22%)}}

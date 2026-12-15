@@ -88,3 +88,18 @@ if (v360) {
   }, { threshold: [0, 0.15] });
   [...cards, ...blocks].forEach((el) => io.observe(el));
 })();
+
+// Modo claro / oscuro: se recuerda la elección en este navegador.
+(() => {
+  const btn = document.querySelector('.theme-toggle');
+  if (!btn) return;
+  const root = document.documentElement;
+  const sync = () => btn.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'dark' ? 'true' : 'false');
+  btn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('dorval-tema', next); } catch (e) {}
+    sync();
+  });
+  sync();
+})();
