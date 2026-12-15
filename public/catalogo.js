@@ -92,7 +92,7 @@ function setLanguage(language) {
   languageButton.querySelectorAll('span').forEach((span) => {
     span.classList.toggle('active', span.textContent.toLowerCase() === language);
   });
-  languageButton.setAttribute('aria-label', language === 'es' ? 'Switch language to English' : 'Cambiar idioma a español');
+  languageButton.setAttribute('title', language === 'es' ? 'Switch language to English' : 'Cambiar idioma a español');
   const activeFilter = filterButtons.find((button) => button.getAttribute('aria-pressed') === 'true')?.dataset.filter || 'all';
   catalogTitle.textContent = filterTitles[language][activeFilter];
   filterStatus.textContent = filterMessages[language][activeFilter];

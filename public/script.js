@@ -96,7 +96,7 @@ function setLanguage(language) {
   languageButton.querySelectorAll('span').forEach((span) => {
     span.classList.toggle('active', span.textContent.toLowerCase() === language);
   });
-  languageButton.setAttribute('aria-label', language === 'es' ? 'Switch language to English' : 'Cambiar idioma a español');
+  languageButton.setAttribute('title', language === 'es' ? 'Switch language to English' : 'Cambiar idioma a español');
   syncServiceMoreButtons();
   photoControls.forEach((control) => {
     control.setAttribute('aria-label', control.dataset[`label${language[0].toUpperCase()}${language.slice(1)}`]);
