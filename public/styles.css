@@ -97,9 +97,9 @@ body{font-family:'Poppins',Arial,sans-serif;font-size:16px;line-height:1.6}.nav{
 .property-details .property-features{padding-top:7px}
 
 .photo-placeholder:after{content:none}
-.hero-photo{background-image:url('images/hero-dorval.jpg');background-position:center top;background-size:cover}
+.hero-photo{background-image:url('images/hero-dorval-1600.webp');background-position:center top;background-size:cover}
 .hero-shade{background:linear-gradient(90deg,#f3f8fffa 0%,#f3f8ffeb 30%,#f3f8ff9c 49%,#f3f8ff24 70%,#f3f8ff00 100%)}
-@media(max-width:650px){.hero-photo{background-color:#cce5ff;background-image:url('images/hero-dorval-mobile.jpg');background-position:center center;background-size:cover;background-repeat:no-repeat}.hero-shade{background:linear-gradient(180deg,#f3f8fffa 0%,#f3f8fff0 38%,#f3f8ffd9 54%,#f3f8ff8c 70%,#f3f8ff2e 88%,#f3f8ff00 100%)}}
+@media(max-width:650px){.hero-photo{background-color:#cce5ff;background-image:url('images/hero-dorval-mobile-941.webp');background-position:center center;background-size:cover;background-repeat:no-repeat}.hero-shade{background:linear-gradient(180deg,#f3f8fffa 0%,#f3f8fff0 38%,#f3f8ffd9 54%,#f3f8ff8c 70%,#f3f8ff2e 88%,#f3f8ff00 100%)}}
 
 /* Company profile: mission, vision, values and detailed service summaries. */
 .area-card{align-items:stretch}
@@ -131,7 +131,7 @@ body{font-family:'Poppins',Arial,sans-serif;font-size:16px;line-height:1.6}.nav{
 @media(max-width:1000px){.values-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.area-info{padding:22px 18px}}
 @media(max-width:650px){.purpose{padding-top:50px;padding-bottom:54px}.purpose-grid{grid-template-columns:1fr;gap:12px}.purpose-card{padding:23px}.values-heading{align-items:flex-start;flex-direction:column;gap:8px;margin:34px 0 16px}.values-heading h3{font-size:27px}.values-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.value-card{padding:16px 13px}.value-card:last-child{grid-column:1/-1}.service-list{gap:10px!important}.service-list strong{font-size:11px}.service-list li span{font-size:12px}.area-info{padding:18px 14px}.area-info h2{font-size:19px}}
 
-.service-photo{background-color:#f4f8fd;background-image:linear-gradient(135deg,#06285822 0%,#06285800 48%),url('images/service-gestion-empresarial.jpg');background-position:center,center;background-size:cover,auto 100%;background-repeat:no-repeat}
+.service-photo{background-color:#f4f8fd;background-image:linear-gradient(135deg,#06285822 0%,#06285800 48%),url('images/service-gestion-empresarial-960.webp');background-position:center,center;background-size:cover,auto 100%;background-repeat:no-repeat}
 @media(min-width:651px){.areas .area-card:first-child{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;grid-template-rows:minmax(360px,auto)!important}.areas .area-card:first-child .service-photo{width:100%;height:100%;min-height:360px;aspect-ratio:4/3;background-size:cover,contain}}
 @media(max-width:650px){.area-card:first-child{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}.area-card:first-child .service-photo{height:auto;aspect-ratio:1/1;min-height:0;background-size:cover,contain}}
 
@@ -303,8 +303,8 @@ section[id],article[id]{scroll-margin-top:96px}
 .services-heading>p:last-child{max-width:58ch;margin:12px 0 0;color:var(--muted);font-size:15px;line-height:1.65}
 #servicios.areas .area-card{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);min-height:0;border:1px solid #e3edf7;border-radius:18px;background:#fff;box-shadow:0 18px 50px #092b5010}
 #servicios.areas .area-photo{grid-column:1;grid-row:1;width:100%;height:auto;min-height:370px;aspect-ratio:auto;background-position:center;background-size:cover;background-repeat:no-repeat}
-#servicios.areas .service-photo{background-image:linear-gradient(180deg,#06285800 55%,#06285835 100%),url('images/service-gestion-empresarial.jpg')}
-#servicios.areas .property-photo{background-image:linear-gradient(180deg,#06285800 55%,#06285835 100%),url('images/casa-de-la-palma/casa-de-la-palma-00-portada.jpeg')}
+#servicios.areas .service-photo{background-image:linear-gradient(180deg,#06285800 55%,#06285835 100%),url('images/service-gestion-empresarial-960.webp')}
+#servicios.areas .property-photo{background-image:linear-gradient(180deg,#06285800 55%,#06285835 100%),url('images/casa-de-la-palma/casa-de-la-palma-00-portada-960.webp')}
 #servicios.areas .area-info{grid-column:2;grid-row:1;justify-content:center;padding:clamp(28px,4.2vw,58px)}
 #servicios.areas .area-info .eyebrow{margin:0 0 12px}
 #servicios.areas .area-info h2{max-width:19ch;font-size:clamp(25px,3vw,36px);line-height:1.15;letter-spacing:-.9px;text-wrap:balance}
