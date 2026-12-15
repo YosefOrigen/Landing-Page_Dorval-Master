@@ -449,3 +449,5 @@ body:has(dialog[open]) .wa-float,body:has(.lightbox[open]) .wa-float{display:non
 .sa-ready .featured-property .photo-chip{transition:opacity .6s ease .7s,transform .6s cubic-bezier(.2,.7,.2,1) .7s}
 @media(max-width:900px){.sa-ready .featured-property.sa-pre .property-gallery{transform:translate3d(0,24px,0)}.sa-ready .featured-property.sa-pre .property-info>*{transform:translate3d(0,20px,0)}}
 @media(prefers-reduced-motion:reduce){.scroll-progress{display:none}}
+@media(min-width:901px){.hero h1{font-size:clamp(38px,3.6vw,54px)}}
+.v360 .visual-center small{max-width:80%;line-height:1.3}
