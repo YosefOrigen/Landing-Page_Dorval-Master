@@ -309,12 +309,12 @@ const revealNodes = document.querySelectorAll('[data-reveal]');
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.body.classList.add('motion-ready');
   const revealObserver = new IntersectionObserver((entries, observer) => {
+    // Se repite cada vez: aparece al entrar y se reinicia cuando sale del todo de la pantalla.
     entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.12) entry.target.classList.add('is-visible');
+      else if (!entry.isIntersecting) entry.target.classList.remove('is-visible');
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+  }, { threshold: [0, 0.12] });
   revealNodes.forEach((node) => revealObserver.observe(node));
 } else {
   revealNodes.forEach((node) => node.classList.add('is-visible'));
