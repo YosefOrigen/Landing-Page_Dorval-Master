@@ -101,5 +101,11 @@ if (v360) {
     try { localStorage.setItem('dorval-tema', next); } catch (e) {}
     sync();
   });
+  // Sin elección guardada, sigue el modo del navegador/sistema, también si cambia con la página abierta.
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  mq.addEventListener('change', (e) => {
+    let saved = null; try { saved = localStorage.getItem('dorval-tema'); } catch (err) {}
+    if (saved !== 'dark' && saved !== 'light') { root.setAttribute('data-theme', e.matches ? 'dark' : 'light'); sync(); }
+  });
   sync();
 })();
