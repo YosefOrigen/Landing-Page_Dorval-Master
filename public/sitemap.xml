@@ -91,6 +91,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://dorvalmasterrd.com/en/propiedad/villa-primaveral-4"/>
   </url>
   <url>
+    <loc>https://dorvalmasterrd.com/propiedad/villa-primaveral-lv</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dorvalmasterrd.com/propiedad/villa-primaveral-lv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dorvalmasterrd.com/en/propiedad/villa-primaveral-lv"/>
+  </url>
+  <url>
+    <loc>https://dorvalmasterrd.com/en/propiedad/villa-primaveral-lv</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dorvalmasterrd.com/propiedad/villa-primaveral-lv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dorvalmasterrd.com/en/propiedad/villa-primaveral-lv"/>
+  </url>
+  <url>
     <loc>https://dorvalmasterrd.com/propiedad/solar-casa-de-campo</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://dorvalmasterrd.com/propiedad/solar-casa-de-campo"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dorvalmasterrd.com/en/propiedad/solar-casa-de-campo"/>

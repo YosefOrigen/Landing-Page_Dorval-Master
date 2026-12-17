@@ -402,6 +402,7 @@
     const reglas = [
       [/palma/, P('casa-de-la-palma')],
       [/nueva romana|playa nueva/, P('residencia-playa-nueva-romana')],
+      [/primaveral ?lv\b/, P('villa-primaveral-lv')],
       [/primaveral ?4|primaveral cuatro/, P('villa-primaveral-4')],
       [/primaveral ?3|primaveral tres/, P('casa-primaveral-3')],
       [/primaveral/, () => listar(datos.propiedades.filter((p) => p.id.includes('primaveral')))],
