@@ -303,6 +303,49 @@
         "/images/villa-super-lujo/villa-lujo-04-480.webp",
         "/images/villa-super-lujo/villa-lujo-05-480.webp"
       ]
+    },
+    {
+      "id": "villa-primaveral-4",
+      "tipo": "villa",
+      "zona": "punta-cana",
+      "precio": 265000,
+      "alquiler": false,
+      "es": {
+        "nombre": "Villa en Primaveral 4",
+        "ubicacion": "Primaveral 4, Punta Cana",
+        "precio": "US$265,000",
+        "resumen": "Villa de dos niveles con piscina, patio y balcón. 230 m² de construcción en un solar de 232 m². 3 habitaciones con clósets, 2.5 baños y 2 parqueos.",
+        "detalles": "Sala, comedor y cocina; patio, balcón y piscina de 25 metros. Incluye línea blanca (nevera, estufa, lavadora y extractor), 4 aires acondicionados y llavín inteligente. Facilidades de pago: reserva de US$5,000, inicial del 30% y 70% financiado con el banco de su preferencia o con recursos propios. Las imágenes son renders de referencia. Asesor: Miguel Martínez.",
+        "mensaje": "Hola Miguel, me interesa la villa en Primaveral 4 de US$265,000. Quisiera más información sobre las facilidades de pago.",
+        "datos": [
+          "3 hab.",
+          "2.5 baños",
+          "230 m² const.",
+          "232 m² solar"
+        ]
+      },
+      "en": {
+        "nombre": "Villa in Primaveral 4",
+        "ubicacion": "Primaveral 4, Punta Cana",
+        "precio": "US$265,000",
+        "resumen": "Two-level villa with a pool, yard and balcony. 230 m² of construction on a 232 m² lot. 3 bedrooms with closets, 2.5 bathrooms and 2 parking spaces.",
+        "detalles": "Living room, dining room and kitchen; yard, balcony and 25-meter pool. Includes appliances (refrigerator, stove, washer and range hood), 4 air conditioners and a smart lock. Payment terms: US$5,000 reservation, 30% down payment and 70% financed through the bank of your choice or with your own funds. Images are reference renderings. Advisor: Miguel Martínez.",
+        "mensaje": "Hello Miguel, I'm interested in the US$265,000 villa in Primaveral 4. I'd like more information about the payment plans.",
+        "datos": [
+          "3 bed",
+          "2.5 bath",
+          "230 m² built",
+          "232 m² lot"
+        ]
+      },
+      "fotos": [
+        "/images/villa-primaveral-4/villa-primaveral-4-01-fachada-480.webp",
+        "/images/villa-primaveral-4/villa-primaveral-4-04-patio-piscina-480.webp",
+        "/images/villa-primaveral-4/villa-primaveral-4-05-terraza-480.webp",
+        "/images/villa-primaveral-4/villa-primaveral-4-07-sala-480.webp",
+        "/images/villa-primaveral-4/villa-primaveral-4-09-cocina-480.webp",
+        "/images/villa-primaveral-4/villa-primaveral-4-11-cocina-comedor-480.webp"
+      ]
     }
   ],
   "secciones": {
