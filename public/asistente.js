@@ -21,7 +21,7 @@
       menu: { propiedades: 'Ver propiedades', presupuesto: 'Por presupuesto', zona: 'Por zona', tipo: 'Casas, villas o terrenos', alquiler: 'Alquiler', servicios: 'Servicios', visita: 'Agendar una visita', whatsapp: 'Hablar por WhatsApp', inicio: 'Menú principal' },
       listaProp: 'Estas son las propiedades disponibles. Toca una para ver los detalles:',
       presu: '¿Cuál es tu presupuesto aproximado?', p1: 'Hasta US$500,000', p2: 'US$500,000 a 3 millones', p3: 'Más de US$3 millones',
-      zonaQ: '¿En qué zona te interesa?', zonas: { 'punta-cana': 'Punta Cana', 'casa-de-campo': 'Casa de Campo', otra: 'Otras zonas' },
+      zonaQ: '¿En qué zona te interesa?', zonas: { 'punta-cana': 'Punta Cana', 'casa-de-campo': 'Casa de Campo', 'playa-nueva-romana': 'Playa Nueva Romana', otra: 'Otras zonas' },
       tipoQ: '¿Qué tipo de propiedad buscas?', tipos: { casa: 'Casas', villa: 'Villas', terreno: 'Terrenos' },
       encontradas: (n) => n === 1 ? 'Encontré 1 propiedad:' : `Encontré ${n} propiedades:`,
       ninguna: 'Ahora mismo no tengo propiedades publicadas con ese criterio, pero un asesor puede buscar opciones para ti.',
@@ -50,7 +50,7 @@
       menu: { propiedades: 'See properties', presupuesto: 'By budget', zona: 'By area', tipo: 'Houses, villas or land', alquiler: 'Rentals', servicios: 'Services', visita: 'Schedule a viewing', whatsapp: 'Chat on WhatsApp', inicio: 'Main menu' },
       listaProp: 'These are the available properties. Tap one to see the details:',
       presu: "What's your approximate budget?", p1: 'Up to US$500,000', p2: 'US$500,000 to 3 million', p3: 'Over US$3 million',
-      zonaQ: 'Which area are you interested in?', zonas: { 'punta-cana': 'Punta Cana', 'casa-de-campo': 'Casa de Campo', otra: 'Other areas' },
+      zonaQ: 'Which area are you interested in?', zonas: { 'punta-cana': 'Punta Cana', 'casa-de-campo': 'Casa de Campo', 'playa-nueva-romana': 'Playa Nueva Romana', otra: 'Other areas' },
       tipoQ: 'What type of property are you looking for?', tipos: { casa: 'Houses', villa: 'Villas', terreno: 'Land' },
       encontradas: (n) => n === 1 ? 'I found 1 property:' : `I found ${n} properties:`,
       ninguna: "I don't have any listed properties that match right now, but an advisor can look for options for you.",
@@ -401,6 +401,7 @@
     const P = (id) => () => propiedad(datos.propiedades.find((p) => p.id === id));
     const reglas = [
       [/palma/, P('casa-de-la-palma')],
+      [/nueva romana|playa nueva/, P('residencia-playa-nueva-romana')],
       [/amueblad|tobogan|furnished|waterslide/, P('villa-amueblada')],
       [/golf/, P('villa-casa-de-campo')],
       [/lujo|exclusiv|chavon|luxury|35 ?m/, P('villa-exclusiva-casa-de-campo')],

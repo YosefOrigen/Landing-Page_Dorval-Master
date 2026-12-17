@@ -53,6 +53,49 @@
       ]
     },
     {
+      "id": "residencia-playa-nueva-romana",
+      "tipo": "casa",
+      "zona": "playa-nueva-romana",
+      "precio": 517000,
+      "alquiler": false,
+      "es": {
+        "nombre": "Residencia en Playa Nueva Romana",
+        "ubicacion": "Playa Nueva Romana",
+        "precio": "US$517,000",
+        "resumen": "Una residencia para vivir, pensada para disfrutar cada momento. 325 m² de construcción en un solar de 409.49 m². 4 habitaciones, cada una con su baño, y parqueo para 4 vehículos.",
+        "detalles": "Habitación principal con walk-in closet y balcón, oficina con baño, sala principal y área familiar, comedor, cocina fría con isla en cuarzo y electrodomésticos empotrados, cocina caliente, terraza en segundo nivel, patio delantero y trasero y área de lavado. Terminaciones: madera preciosa de roble, pisos en porcelanato 120 × 60 y paredes en estuco. Entorno de Playa Nueva Romana con playa, piscina, golf, restaurantes, gimnasio, pádel, tenis, natación y más.",
+        "mensaje": "Hola, me interesa la residencia en Playa Nueva Romana de US$517,000. Quisiera recibir más información y coordinar una visita.",
+        "datos": [
+          "4 hab. con baño",
+          "325 m² const.",
+          "409.49 m² solar",
+          "4 parqueos"
+        ]
+      },
+      "en": {
+        "nombre": "Residence at Playa Nueva Romana",
+        "ubicacion": "Playa Nueva Romana",
+        "precio": "US$517,000",
+        "resumen": "A home made for living and enjoying every moment. 325 m² of construction on a 409.49 m² lot. 4 bedrooms, each with its own bathroom, and parking for 4 vehicles.",
+        "detalles": "Primary bedroom with walk-in closet and balcony, office with bathroom, main living room and family room, dining room, show kitchen with quartz island and built-in appliances, working kitchen, second-floor terrace, front and back yards and laundry area. Finishes: fine oak woodwork, 120 × 60 porcelain tile floors and stucco walls. Playa Nueva Romana community with beach, pool, golf, restaurants, gym, padel, tennis, swimming and more.",
+        "mensaje": "Hello, I'm interested in the US$517,000 residence at Playa Nueva Romana. I'd like more information and to arrange a viewing.",
+        "datos": [
+          "4 bed, each with bath",
+          "325 m² built",
+          "409.49 m² lot",
+          "4 parking"
+        ]
+      },
+      "fotos": [
+        "/images/playa-nueva-romana/playa-nueva-romana-01-escalera-480.webp",
+        "/images/playa-nueva-romana/playa-nueva-romana-02-sala-480.webp",
+        "/images/playa-nueva-romana/playa-nueva-romana-03-area-familiar-480.webp",
+        "/images/playa-nueva-romana/playa-nueva-romana-04-comedor-480.webp",
+        "/images/playa-nueva-romana/playa-nueva-romana-05-cocina-fria-480.webp",
+        "/images/playa-nueva-romana/playa-nueva-romana-06-cocina-caliente-480.webp"
+      ]
+    },
+    {
       "id": "villa-amueblada",
       "tipo": "villa",
       "zona": "otra",
