@@ -96,6 +96,49 @@
       ]
     },
     {
+      "id": "casa-primaveral-3",
+      "tipo": "casa",
+      "zona": "punta-cana",
+      "precio": 130000,
+      "alquiler": false,
+      "es": {
+        "nombre": "Casa en Primaveral 3",
+        "ubicacion": "Primaveral 3, Punta Cana",
+        "precio": "US$130,000",
+        "resumen": "Casa nueva, lista para mudarte y de entrega inmediata. 100 m² de construcción en un solar de 260 m². 2 habitaciones y 2 baños.",
+        "detalles": "Casa nueva con 2 habitaciones, 2 baños, amplio patio y área de lavado. 260 m² de solar y 100 m² de construcción. Entrega inmediata. Asesor: Miguel Martínez.",
+        "mensaje": "Hola Miguel, me interesa la casa en venta en Primaveral 3 de US$130,000. Quisiera agendar una visita.",
+        "datos": [
+          "2 hab.",
+          "2 baños",
+          "100 m² const.",
+          "260 m² solar"
+        ]
+      },
+      "en": {
+        "nombre": "House in Primaveral 3",
+        "ubicacion": "Primaveral 3, Punta Cana",
+        "precio": "US$130,000",
+        "resumen": "A brand-new house, ready to move in. 100 m² of construction on a 260 m² lot. 2 bedrooms and 2 bathrooms.",
+        "detalles": "Brand-new house with 2 bedrooms, 2 bathrooms, a spacious yard and laundry area. 260 m² lot and 100 m² of construction. Available for immediate move-in. Advisor: Miguel Martínez.",
+        "mensaje": "Hello Miguel, I'm interested in the US$130,000 house for sale in Primaveral 3. I'd like to schedule a viewing.",
+        "datos": [
+          "2 bed",
+          "2 bath",
+          "100 m² built",
+          "260 m² lot"
+        ]
+      },
+      "fotos": [
+        "/images/casa-primaveral-3/casa-primaveral-3-01-fachada-480.webp",
+        "/images/casa-primaveral-3/casa-primaveral-3-02-vista-lateral-480.webp",
+        "/images/casa-primaveral-3/casa-primaveral-3-03-patio-480.webp",
+        "/images/casa-primaveral-3/casa-primaveral-3-04-patio-trasero-480.webp",
+        "/images/casa-primaveral-3/casa-primaveral-3-05-cocina-480.webp",
+        "/images/casa-primaveral-3/casa-primaveral-3-06-area-de-lavado-480.webp"
+      ]
+    },
+    {
       "id": "villa-amueblada",
       "tipo": "villa",
       "zona": "otra",

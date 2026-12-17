@@ -402,6 +402,7 @@
     const reglas = [
       [/palma/, P('casa-de-la-palma')],
       [/nueva romana|playa nueva/, P('residencia-playa-nueva-romana')],
+      [/primaveral/, P('casa-primaveral-3')],
       [/amueblad|tobogan|furnished|waterslide/, P('villa-amueblada')],
       [/golf/, P('villa-casa-de-campo')],
       [/lujo|exclusiv|chavon|luxury|35 ?m/, P('villa-exclusiva-casa-de-campo')],
